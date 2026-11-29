@@ -1,5 +1,12 @@
 # @altafusion/fugue-theme
 
+## 0.6.5
+
+### Patch Changes
+
+- @altafusion/fugue-nuxt-ui@0.6.5
+  - @altafusion/nuxt-base@0.6.5
+
 ## 0.6.4
 
 ### Patch Changes
