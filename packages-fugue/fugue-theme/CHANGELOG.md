@@ -1,5 +1,13 @@
 # @altafusion/fugue-theme
 
+## 0.8.0
+
+### Patch Changes
+
+- Updated dependencies [1f07a24]
+  - @altafusion/fugue-ui-base@0.8.0
+  - @altafusion/nuxt-base@0.8.0
+
 ## 0.7.0
 
 ### Patch Changes
