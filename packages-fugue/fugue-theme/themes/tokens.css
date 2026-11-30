@@ -1,6 +1,6 @@
 /**
  * Semantic brand / canvas tokens — product-agnostic defaults.
- * Altafusion product brand → @altafusion/shell (Nuxt) and app-local CSS.
+ * Altafusion product brand → @altafusion/fugue-app-shell (Nuxt) and app-local CSS.
  *
  * Light canvas #ffffff; dark canvas #000000 (critical CSS first-paint sync in consuming apps).
  * Primary aligns with assets/css/tokens/colors.css neutral blue scale.

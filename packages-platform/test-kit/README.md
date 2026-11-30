@@ -93,5 +93,5 @@ export default defineConfig({
 
 > **Local — do not copy-sync.** Repo wiring, ports, catalog keys, consuming apps, and docs-site links.
 
-- Root **`vitest.config.ts`** includes fugue packages, **`packages-consumer/fugue-content`**, **`templates/fugue-content-site`**, etc.
+- Root **`vitest.config.ts`** includes fugue packages, **`packages-domain/fugue-content`**, **`templates/fugue-content-site`**, etc.
 - **`defineFrontendPlaywrightConfig()`** default base URL targets the starter template preview (**`http://127.0.0.1:8001/`**) — see root **`playwright.config.ts`** and **`templateDevPorts.fugueContentSite`** in **`@altafusion/nuxt-base/dev/ports`**.

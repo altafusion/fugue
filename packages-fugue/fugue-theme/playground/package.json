@@ -15,12 +15,12 @@
     "@altafusion/fugue-devtools": "workspace:*",
     "@altafusion/fugue-theme": "workspace:*",
     "@altafusion/nuxt-base": "workspace:*",
-    "@altafusion/shell": "workspace:*",
+    "@altafusion/fugue-app-shell": "workspace:*",
     "nuxt": "catalog:apps",
     "vue": "catalog:apps"
   },
   "devDependencies": {
-    "@altafusion/eslint-config": "workspace:*",
+    "@altafusion/eslint-config-preset": "workspace:*",
     "@types/node": "catalog:dev",
     "eslint": "catalog:dev",
     "typescript": "catalog:dev"

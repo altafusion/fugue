@@ -1,8 +1,8 @@
 /**
- * Product-agnostic Tailwind theme entry — chains unbranded root from @altafusion/fugue-nuxt-ui, then default @theme.
+ * Product-agnostic Tailwind theme entry — chains unbranded root from @altafusion/fugue-ui-base, then default @theme.
  * Order matters: base root → @theme extensions → debug (Docus docs layout breaks without @nuxt/ui in the chain).
  */
-@import "@altafusion/fugue-nuxt-ui/assets/css/nuxt-ui.css";
+@import "@altafusion/fugue-ui-base/assets/css/nuxt-ui.css";
 
 @theme static {
   --font-sans:

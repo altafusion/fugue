@@ -8,7 +8,7 @@ import { readAltafusionPackages } from './readAltafusionPackages'
 describe('summarizePackageVersions', () => {
   it('says it once when every package is on the same version', () => {
     const summary = summarizePackageVersions({
-      '@altafusion/shell': '0.6.3',
+      '@altafusion/fugue-app-shell': '0.6.3',
       '@altafusion/fugue-ui': '0.6.3',
       '@altafusion/fugue-content': '0.6.3',
     })
@@ -17,14 +17,14 @@ describe('summarizePackageVersions', () => {
     expect(summary.groups).toEqual([
       {
         version: '0.6.3',
-        names: ['fugue-content', 'fugue-ui', 'shell'],
+        names: ['fugue-app-shell', 'fugue-content', 'fugue-ui'],
       },
     ])
   })
 
   it('groups mixed versions, the version most packages share first', () => {
     const summary = summarizePackageVersions({
-      '@altafusion/shell': '0.6.3',
+      '@altafusion/fugue-app-shell': '0.6.3',
       '@altafusion/fugue-ui': '0.6.3',
       '@altafusion/nuxt-studio': '1.8.2-altafusion.1',
     })
@@ -56,8 +56,8 @@ describe('readAltafusionPackages', () => {
   }
 
   it('reads the installed versions', () => {
-    const root = site({ '@altafusion/shell': '0.6.3', '@altafusion/fugue-ui': '0.6.3' })
-    expect(readAltafusionPackages(root)).toEqual({ '@altafusion/fugue-ui': '0.6.3', '@altafusion/shell': '0.6.3' })
+    const root = site({ '@altafusion/fugue-app-shell': '0.6.3', '@altafusion/fugue-ui': '0.6.3' })
+    expect(readAltafusionPackages(root)).toEqual({ '@altafusion/fugue-ui': '0.6.3', '@altafusion/fugue-app-shell': '0.6.3' })
   })
 
   it('returns nothing when the scope is not installed', () => {

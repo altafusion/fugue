@@ -6,10 +6,10 @@ Nuxt layer for a **generic non-modal dev tools drawer** — part of the **Fugue*
 
 ```text
 @altafusion/fugue-devtools
-  extends → @altafusion/fugue-ui → @altafusion/fugue-nuxt-ui → @altafusion/nuxt-base
+  extends → @altafusion/fugue-ui → @altafusion/fugue-ui-base → @altafusion/nuxt-base
 ```
 
-Optionally extend **`@altafusion/fugue-theme`** alongside Fugue layers. **`@nuxt/eslint`** requires a direct extend of **`fugue-nuxt-ui`**, **`fugue-theme`**, or another layer that registers the module (see **`packages-platform/nuxt-base/modules.ts`**).
+Optionally extend **`@altafusion/fugue-theme`** alongside Fugue layers. **`@nuxt/eslint`** requires a direct extend of **`fugue-ui-base`**, **`fugue-theme`**, or another layer that registers the module (see **`packages-platform/nuxt-base/modules.ts`**).
 
 ## Usage
 

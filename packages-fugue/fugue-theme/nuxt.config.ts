@@ -1,10 +1,10 @@
-// Extends @altafusion/fugue-nuxt-ui (unbranded Tailwind + @nuxt/ui + @nuxt/eslint).
+// Extends @altafusion/fugue-ui-base (unbranded Tailwind + @nuxt/ui + @nuxt/eslint).
 // Product-agnostic theme CSS, color-mode hook, dark-canvas, composables.
 
 import { resolve } from 'node:path'
 
 export default defineNuxtConfig({
-  extends: ['@altafusion/fugue-nuxt-ui'],
+  extends: ['@altafusion/fugue-ui-base'],
 
   imports: {
     dirs: [

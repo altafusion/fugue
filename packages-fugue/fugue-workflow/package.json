@@ -32,7 +32,7 @@
     "zod": "catalog:validation"
   },
   "devDependencies": {
-    "@altafusion/eslint-config": "workspace:*",
+    "@altafusion/eslint-config-preset": "workspace:*",
     "@altafusion/nuxt-base": "workspace:*",
     "@nuxt/ui": "catalog:ui",
     "@types/js-yaml": "catalog:dev",

@@ -1,6 +1,6 @@
 # Fugue Theme Playground
 
-Private Nuxt app on port 7010. Extends `@altafusion/fugue-theme` and `@altafusion/shell` with no product palette, so heading, body, muted, dimmed, and toned roles can be judged in light and dark.
+Private Nuxt app on port 7010. Extends `@altafusion/fugue-theme` and `@altafusion/fugue-app-shell` with no product palette, so heading, body, muted, dimmed, and toned roles can be judged in light and dark.
 
 ## Run
 

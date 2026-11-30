@@ -1,5 +1,5 @@
 // @ts-check
-import { createPackageEslintConfig } from '@altafusion/eslint-config'
+import { createPackageEslintConfig } from '@altafusion/eslint-config-preset'
 
 export default createPackageEslintConfig({
   rules: {

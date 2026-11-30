@@ -2,14 +2,14 @@
  * Shared Nuxt modules configuration
  * Used by the layer and createAppConfig.
  *
- * ESLint stylistic defaults live in `sharedModuleConfig` below (sourced from `@altafusion/eslint-config`).
- * The `@nuxt/eslint` module is registered on `@altafusion/fugue-nuxt-ui` / `@altafusion/fugue-theme`
+ * ESLint stylistic defaults live in `sharedModuleConfig` below (sourced from `@altafusion/eslint-config-preset`).
+ * The `@nuxt/eslint` module is registered on `@altafusion/fugue-ui-base` / `@altafusion/fugue-theme`
  * (not here): it only emits `.nuxt/eslint.config.mjs` for a consuming app when registered on a layer the app
  * directly extends — merged modules from `extends: ['@altafusion/nuxt-base']` do not run that hook in the app root.
  */
 
 import process from 'node:process'
-import { sharedStylisticDefaults } from '@altafusion/eslint-config/stylistic'
+import { sharedStylisticDefaults } from '@altafusion/eslint-config-preset/stylistic'
 
 export const sharedModules: string[] = []
 

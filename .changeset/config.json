@@ -4,15 +4,15 @@
   "commit": false,
   "fixed": [
     [
-      "@altafusion/eslint-config",
+      "@altafusion/eslint-config-preset",
       "@altafusion/fugue-content",
       "@altafusion/fugue-devtools",
-      "@altafusion/fugue-nuxt-ui",
-      "@altafusion/fugue-simple-auth",
+      "@altafusion/fugue-ui-base",
+      "@altafusion/fugue-access-gate",
       "@altafusion/fugue-theme",
       "@altafusion/fugue-ui",
       "@altafusion/nuxt-base",
-      "@altafusion/shell",
+      "@altafusion/fugue-app-shell",
       "@altafusion/test-kit"
     ]
   ],

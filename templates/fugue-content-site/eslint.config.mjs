@@ -1,5 +1,5 @@
 // @ts-check
-import { sharedVueSfcRules } from '@altafusion/eslint-config'
+import { sharedVueSfcRules } from '@altafusion/eslint-config-preset'
 import withNuxt from './.nuxt/eslint.config.mjs'
 
 /** Appended configs run after @nuxt/eslint-config and override matching rules (see `.nuxt/eslint.config.mjs`). */

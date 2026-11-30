@@ -39,7 +39,7 @@ export default createAppConfig(
 )
 ```
 
-ESLint factories live in **`@altafusion/eslint-config`**, not here.
+ESLint factories live in **`@altafusion/eslint-config-preset`**, not here.
 
 ## Consumers
 
@@ -47,4 +47,4 @@ ESLint factories live in **`@altafusion/eslint-config`**, not here.
 
 - **`createAppConfig({ theme, enableNuxtUI, … })`** — used by Altafusion product apps and **`templates/*`**. HMR stays on each app’s HTTP dev port via **`devViteServerOptions()`** / **`pinDevServerHmr`** inside **`createAppConfig`**; apps that do not use **`createAppConfig`** (e.g. a Docus site) set **`vite.server`** with **`devViteServerOptions()`** directly. Port **7003** is reserved for the first site copied from **`templates/fugue-content-site`**.
 - **`devPorts`** / **`templateDevPorts`** — canonical HTTP ports for this monorepo (`developerDocs`, …); sites pass their own port to `nuxt-dev.mjs`.
-- Downstream chain: **`@altafusion/fugue-nuxt-ui`** → Fugue family → **`@altafusion/shell`** / **`@altafusion/fugue-content`** on consumer apps.
+- Downstream chain: **`@altafusion/fugue-ui-base`** → Fugue family → **`@altafusion/fugue-app-shell`** / **`@altafusion/fugue-content`** on consumer apps.

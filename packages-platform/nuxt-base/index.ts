@@ -179,7 +179,7 @@ export function createAppConfig(
     nitro: mergedNitro,
     css: cssFiles,
     modules,
-    // Per-app Nuxt UI token overrides (@nuxt/ui module lives on @altafusion/fugue-nuxt-ui).
+    // Per-app Nuxt UI token overrides (@nuxt/ui module lives on @altafusion/fugue-ui-base).
     ...(mergedUi !== undefined
       ? { ui: mergedUi }
       : {}),

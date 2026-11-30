@@ -17,7 +17,7 @@ Use this before moving a monorepo app (e.g. a gated docs site) to its own reposi
 3. Rename **`package.json`** → `"@your-org/your-docs"`.
 4. Replace **`MY_DOCS`** env prefix in **`nuxt.config.ts`**, **`.env.example`**, **`netlify.toml`** if needed.
 5. Update **`nuxt.config.ts`**: `site`, **`studio.repository`** (new GitHub repo), **remove** **`rootDir`**.
-6. For a **read gate**, add **`@altafusion/fugue-simple-auth`** + auth block — copy from your gated app (`DocusHeaderSignOut`, **`useDocusSignOut`**).
+6. For a **read gate**, add **`@altafusion/fugue-access-gate`** + auth block — copy from your gated app (`DocusHeaderSignOut`, **`useDocusSignOut`**).
 7. Keep **`scripts/dev.mjs`** — not bare **`nuxt dev`** on macOS (see **README**).
 8. Standalone default port **7001**, **`localhost`** host — Studio OAuth URIs.
 9. Root **`pnpm-workspace.yaml`**: **`packages: ['.']`**, **`nodeLinker: hoisted`**.
@@ -26,7 +26,7 @@ Use this before moving a monorepo app (e.g. a gated docs site) to its own reposi
 
 Use **`package.standalone.json`** as a pin reference. Runtime: **`docus`**, **`nuxt`**, **`vue`**, **`better-sqlite3`**, **`@nuxt/content`**, **`@takumi-rs/core`**, **`nuxt-studio`**.
 
-Optional gated site: **`@altafusion/fugue-simple-auth`** via npm or git (`path:packages-fugue/fugue-simple-auth`).
+Optional gated site: **`@altafusion/fugue-access-gate`** via npm or git (`path:packages-fugue/fugue-access-gate`).
 
 ## Phase 3 — Netlify
 

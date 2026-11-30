@@ -7,7 +7,7 @@
 import { resolve } from 'node:path'
 
 export default defineNuxtConfig({
-  extends: ['@altafusion/fugue-nuxt-ui'],
+  extends: ['@altafusion/fugue-ui-base'],
 
   /**
    * The layer root is type-checked as a whole by every app that extends it. The playground's own `nuxt.config.ts` is a config

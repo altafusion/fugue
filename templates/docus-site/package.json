@@ -27,7 +27,7 @@
     "vue": "catalog:apps"
   },
   "devDependencies": {
-    "@altafusion/eslint-config": "workspace:*",
+    "@altafusion/eslint-config-preset": "workspace:*",
     "@altafusion/nuxt-base": "workspace:*",
     "@types/node": "catalog:dev",
     "eslint": "catalog:dev",

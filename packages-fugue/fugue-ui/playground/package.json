@@ -19,7 +19,7 @@
     "vue": "catalog:apps"
   },
   "devDependencies": {
-    "@altafusion/eslint-config": "workspace:*",
+    "@altafusion/eslint-config-preset": "workspace:*",
     "@types/node": "catalog:dev",
     "eslint": "catalog:dev",
     "typescript": "catalog:dev"

@@ -6,7 +6,7 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
 
 # Must mirror pnpm-workspace.yaml globs; omitting a dir leaves node_modules/.nuxt and skips Nuxt type regen.
-PKG_DIRS=(packages-platform packages-product packages-fugue packages-consumer templates)
+PKG_DIRS=(packages-platform packages-product packages-fugue packages-domain templates)
 
 echo "==> Removing Nuxt / Vite / build artifacts under ${PKG_DIRS[*]}..."
 while IFS= read -r -d '' dir; do

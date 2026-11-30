@@ -12,7 +12,7 @@ export interface PackageVersionSummary {
   uniform: boolean
 }
 
-/** Groups `{ '@altafusion/shell': '0.6.3', ... }` by version, with short names (the scope dropped) sorted inside each group. */
+/** Groups `{ '@altafusion/fugue-app-shell': '0.6.3', ... }` by version, with short names (the scope dropped) sorted inside each group. */
 export function summarizePackageVersions(packages: Record<string, string> = {}): PackageVersionSummary {
   const byVersion = new Map<string, string[]>()
   for (const [name, version] of Object.entries(packages)) {

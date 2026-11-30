@@ -1,5 +1,5 @@
 // @ts-check
-import { createNuxtAppEslintConfig } from '@altafusion/eslint-config'
+import { createNuxtAppEslintConfig } from '@altafusion/eslint-config-preset'
 
 const baseConfig = createNuxtAppEslintConfig({ vue: true })
 

@@ -1,8 +1,9 @@
 /**
  * @altafusion/nuxt-base — Nuxt layer
  *
- * Base layer providing shared modules and config.
- * fugue-theme extends this; product apps extend fugue-theme and shell.
+ * Non-UI base layer providing shared modules and config.
+ * fugue-ui-base extends this and adds Nuxt UI + Tailwind; fugue-ui, fugue-app-shell and the
+ * other layers build on that. fugue-theme is an optional layer on top of fugue-ui-base.
  */
 
 import { reuseDevBrowserOnListen } from './dev/reuse-dev-browser'

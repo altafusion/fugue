@@ -22,9 +22,9 @@ export const aliasVirtualDevTools: Record<string, string> = {
   '#devtools': r('packages-fugue/fugue-devtools'),
 }
 
-/** MSW handler internals (`packages-platform/msw/src`). */
+/** MSW handler internals (`packages-platform/msw-mock-kit/src`). */
 export const aliasVirtualMsw: Record<string, string> = {
-  '#msw': r('packages-platform/msw/src'),
+  '#msw': r('packages-platform/msw-mock-kit/src'),
 }
 
 /** fugue-workflow virtual paths (`packages-fugue/fugue-workflow`). */
@@ -44,8 +44,8 @@ export const aliasVirtual: Record<string, string> = {
 
 /** Platform toolchain (`packages-platform/`). */
 export const aliasPackagesCore: Record<string, string> = {
-  '@altafusion/eslint-config': r('packages-platform/eslint-config/eslint.ts'),
-  '@altafusion/msw': r('packages-platform/msw/src/client.ts'),
+  '@altafusion/eslint-config-preset': r('packages-platform/eslint-config-preset/eslint.ts'),
+  '@altafusion/msw-mock-kit': r('packages-platform/msw-mock-kit/src/client.ts'),
   '@altafusion/nuxt-base': r('packages-platform/nuxt-base/index.ts'),
   '@altafusion/test-kit': r('packages-platform/test-kit/index.ts'),
 }
@@ -75,15 +75,15 @@ export const alias: Record<string, string> = {
 
 export const tsconfigPathsVirtual: Record<string, string[]> = {
   '#devtools/*': ['packages-fugue/fugue-devtools/*'],
-  '#msw/*': ['packages-platform/msw/src/*'],
+  '#msw/*': ['packages-platform/msw-mock-kit/src/*'],
   '#orchestrator': ['packages-fugue/fugue-workflow/app/orchestrator.ts'],
 }
 
 export const tsconfigPathsPackages: Record<string, string[]> = {
-  '@altafusion/eslint-config/*': ['packages-platform/eslint-config/*'],
+  '@altafusion/eslint-config-preset/*': ['packages-platform/eslint-config-preset/*'],
   '@altafusion/nuxt-base/*': ['packages-platform/nuxt-base/*'],
   '@altafusion/test-kit/*': ['packages-platform/test-kit/*'],
-  '@altafusion/msw/*': ['packages-platform/msw/src/*'],
+  '@altafusion/msw-mock-kit/*': ['packages-platform/msw-mock-kit/src/*'],
   '@altafusion/fugue-storage/*': ['packages-fugue/fugue-storage/*'],
   '@altafusion/fugue-devtools/*': ['packages-fugue/fugue-devtools/*'],
 }
