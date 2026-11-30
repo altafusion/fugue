@@ -2,7 +2,7 @@
   "name": "@altafusion/fugue-content",
   "type": "module",
   "version": "0.8.0",
-  "description": "Nuxt layer for Fugue Content sites — editorial pages, Studio, and MDC, composed with shell.",
+  "description": "Editorial pages, Studio and MDC with fugue-app-shell",
   "license": "MIT",
   "homepage": "https://github.com/altafusion/fugue/tree/main/packages-domain/fugue-content#readme",
   "bugs": {

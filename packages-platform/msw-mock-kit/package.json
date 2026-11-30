@@ -3,7 +3,7 @@
   "type": "module",
   "version": "0.1.0",
   "private": true,
-  "description": "Shared MSW infrastructure for Altafusion apps — browser/node setup, mock DB helpers, optional shared handlers",
+  "description": "Mock API toolkit built on MSW: browser/node setup, mock DB helpers, optional shared handlers",
   "exports": {
     ".": "./src/client.ts",
     "./browser": "./src/browser.ts",

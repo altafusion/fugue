@@ -2,8 +2,8 @@
  * @altafusion/fugue-app-shell — Nuxt layer
  *
  * Site layouts (default, minimal), product layout (Nuxt UI page chrome),
- * shell composables, Altafusion brand theme CSS (`assets/css/brand-variants.css`),
- * landing/shell section CSS, Noto fonts, and runtime brand switcher.
+ * shell composables, runtime brand switcher with its CSS (`assets/css/brand-variants.css`),
+ * and landing/shell section CSS. No fonts: sites declare their own (see fugue-theme `--site-font-*`).
  * Extends fugue-ui for generic widgets.
  */
 
@@ -17,20 +17,6 @@ const layerRoot = fileURLToPath(new URL('.', import.meta.url))
 
 export default defineNuxtConfig({
   extends: ['@altafusion/fugue-ui'],
-
-  /** Product sans/serif/mono — declared in themes/tailwind-shell.css @theme; loaded by @nuxt/fonts. */
-  fonts: {
-    families: [
-      {
-        name: 'Noto Sans',
-        provider: 'google',
-        weights: [300, 400, 500, 600, 700],
-        global: true
-      },
-      { name: 'Noto Sans Display', provider: 'google' },
-      { name: 'DM Mono', provider: 'google' }
-    ]
-  },
 
   css: [
     resolve(layerRoot, './assets/css/brand-variants.css'),

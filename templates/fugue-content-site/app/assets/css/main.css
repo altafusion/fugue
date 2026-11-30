@@ -1,6 +1,14 @@
 @import '@altafusion/fugue-theme/themes/tailwind.css';
 @import '@altafusion/fugue-app-shell/themes/tailwind-shell.css';
 
+/* Site typography. Unlayered, like fugue-theme's tokens, so it applies on the first paint. */
+:root {
+  --site-font-sans: 'Noto Sans', ui-sans-serif, system-ui, sans-serif;
+  --site-font-heading: 'Noto Sans', ui-sans-serif, system-ui, sans-serif;
+  --site-font-serif: 'Noto Sans Display', ui-serif, Georgia, serif;
+  --site-font-mono: 'DM Mono', ui-monospace, monospace;
+}
+
 @layer base {
   /*
    * design-system theme.css pads <main> for legacy pages — shell + content layouts

@@ -1,5 +1,5 @@
 /**
- * Altafusion product Tailwind extensions — Noto typography and shell header height.
+ * Shell Tailwind extensions: header height and page overflow. Fonts are not set here; sites own them.
  * Import after `@altafusion/fugue-theme/themes/tailwind.css` in app `main.css`.
  */
 
@@ -13,13 +13,6 @@
       --ui-header-height: calc(3rem + 1px);
     }
   }
-}
-
-@theme {
-  --font-sans: 'Noto Sans', ui-sans-serif, system-ui, sans-serif;
-  --font-heading: 'Noto Sans', ui-sans-serif, system-ui, sans-serif;
-  --font-serif: 'Noto Sans Display', ui-serif, Georgia, serif;
-  --font-mono: 'DM Mono', ui-monospace, monospace;
 }
 
 @layer base {
