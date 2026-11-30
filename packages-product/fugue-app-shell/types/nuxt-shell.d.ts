@@ -1,14 +1,4 @@
-import type { ModuleOptions as NuxtFontsOptions } from '@nuxt/fonts'
 import type { ShellAppConfig } from './app-brand'
-
-declare module '@nuxt/schema' {
-  interface NuxtConfig {
-    fonts?: NuxtFontsOptions | false
-  }
-  interface NuxtConfigInput {
-    fonts?: NuxtFontsOptions | false
-  }
-}
 
 declare module '#app' {
   interface PageMeta {
