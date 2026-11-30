@@ -1,5 +1,15 @@
 # @altafusion/fugue-content
 
+## 0.9.1
+
+### Patch Changes
+
+- Updated dependencies [3bea6c3]
+  - @altafusion/fugue-app-shell@0.9.1
+  - @altafusion/fugue-theme@0.9.1
+  - @altafusion/fugue-access-gate@0.9.1
+  - @altafusion/nuxt-base@0.9.1
+
 ## 0.9.0
 
 ### Minor Changes
