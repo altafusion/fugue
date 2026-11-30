@@ -60,7 +60,7 @@ Notes:
 
 - Rename in ONE release, since versions are lockstep. No compatibility shims.
 - Each new npm name needs the bootstrap: hand-publish a placeholder, then
-  `npm trust github ... --allow-publish`. Deprecate the old names pointing to new ones.
+  `npm trust github ... --allow-publish`. Deprecate the old names pointing to new ones. Scripted in `scripts/npm-bootstrap.sh` (placeholders, trust, deprecate, status). `msw-mock-kit` is private, so only four names need it.
 - Update `alias.ts`, vitest project config, `pnpm-workspace.yaml`, `--filter` scripts,
   READMEs, templates (`templates/fugue-content-site`) and the separate content-site template repo.
 - Camila: update `package.json` and the `minimumReleaseAgeExclude` lists for the new names.
