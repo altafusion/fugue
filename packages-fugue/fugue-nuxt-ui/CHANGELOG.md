@@ -1,5 +1,12 @@
 # @altafusion/fugue-nuxt-ui
 
+## 0.7.0
+
+### Patch Changes
+
+- @altafusion/eslint-config@0.7.0
+  - @altafusion/nuxt-base@0.7.0
+
 ## 0.6.6
 
 ### Patch Changes
