@@ -1035,6 +1035,9 @@ importers:
       '@altafusion/fugue-content':
         specifier: workspace:*
         version: link:../../packages-domain/fugue-content
+      '@altafusion/fugue-devtools':
+        specifier: workspace:*
+        version: link:../../packages-fugue/fugue-devtools
       '@altafusion/fugue-theme':
         specifier: workspace:*
         version: link:../../packages-fugue/fugue-theme

@@ -1,5 +1,5 @@
 import type { ComputedRef, InjectionKey, Ref } from 'vue'
-import type { DevToolsChromeState, DevToolsPanelPosition } from '#devtools/persist'
+import type { DevToolsChromeState, DevToolsPanelPosition } from '../persist'
 import type { DevToolsRegistry } from './devtoolsRegistry'
 
 export type { DevToolsChromeState, DevToolsPanelPosition }
@@ -7,7 +7,7 @@ export {
   createDefaultDevToolsChrome,
   DEVTOOLS_PANEL_POSITIONS,
   isHorizontalDevToolsDock,
-} from '#devtools/persist'
+} from '../persist'
 
 export interface DevToolsUrlActivation {
   enabledFromUrl: boolean
