@@ -50,7 +50,7 @@ Full guide: **`/fugue-content/extension-model`** in developer-docs.
 
 1. **`palette.ts`** — export **`sitePalette`** (generic name); set app-specific `id`, `theme`, and colors inside the object (see the example palette in the template).
 2. **`site.config.ts`** → **`siteConfigTheme`** — `siteConfigThemeFromPalette(sitePalette)` loads app-local `~/assets/css/themes/{theme}-theme.css`.
-3. **`app/assets/css/main.css`** — imports `@altafusion/fugue-theme/themes/tailwind.css` and `@altafusion/fugue-app-shell/themes/tailwind-shell.css`.
+3. **`app/assets/css/main.css`** — imports `@altafusion/fugue-theme/themes/tailwind.css` and `@altafusion/fugue-app-shell/themes/tailwind-shell.css`, and sets the site fonts (`--site-font-sans`, `--site-font-heading`, `--site-font-serif`, `--site-font-mono`) in an unlayered `:root`. The matching `fonts.families` live in `nuxt.config.ts`. Layers ship neutral system fonts, so a site that omits these gets system fonts.
 4. **`app/app.config.ts`** — `mirrorAppUiThemeFromPalette(sitePalette)` (no manual mirror of `primary` / `gray`); `header.visualStyle: 'default'` for this template.
 
 **Dark canvas:** this template ships **`darkCanvas: 'black'`** in **`palette.ts`** and **`content/{locale}/settings/site.yml`** → `theme.darkCanvas`. Use `gray` for the default gray-900 stack. The **`@altafusion/fugue-theme`** dark-canvas plugin sets `html[data-dark-canvas]` at runtime.

@@ -2,7 +2,7 @@
   "name": "@altafusion/fugue-ui-base",
   "type": "module",
   "version": "0.8.0",
-  "description": "Unbranded Nuxt UI + Tailwind base layer for the Fugue family (no product brand tokens or fonts)",
+  "description": "Nuxt UI + Tailwind foundation layer. Extends nuxt-base. No brand tokens, fonts or widgets",
   "license": "MIT",
   "homepage": "https://github.com/altafusion/fugue/tree/main/packages-fugue/fugue-ui-base#readme",
   "bugs": {

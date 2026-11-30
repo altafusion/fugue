@@ -58,13 +58,14 @@
 
   /*
    * Unlayered so they beat Nuxt UI's @layer theme defaults (system font, 4rem header).
-   * shell tailwind-shell.css repeats these inside main.css; waiting for that sheet
-   * snaps the header from 64px to 49px and swaps the title face on refresh.
+   * Waiting for a later sheet snaps the header from 64px to 49px and swaps the title face on refresh.
+   * Fonts are neutral by default. A site sets `--site-font-sans` etc. in its own unlayered `:root`
+   * (see templates/fugue-content-site main.css) and declares the families in `fonts.families`.
    */
-  --font-sans: 'Noto Sans', ui-sans-serif, system-ui, sans-serif;
-  --font-heading: 'Noto Sans', ui-sans-serif, system-ui, sans-serif;
-  --font-serif: 'Noto Sans Display', ui-serif, Georgia, serif;
-  --font-mono: 'DM Mono', ui-monospace, monospace;
+  --font-sans: var(--site-font-sans, ui-sans-serif, system-ui, sans-serif);
+  --font-heading: var(--site-font-heading, var(--font-sans));
+  --font-serif: var(--site-font-serif, ui-serif, Georgia, serif);
+  --font-mono: var(--site-font-mono, ui-monospace, monospace);
   --ui-header-height: calc(2.5rem + 1px);
 
   font-family: var(--font-sans);

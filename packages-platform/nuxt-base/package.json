@@ -2,7 +2,7 @@
   "name": "@altafusion/nuxt-base",
   "type": "module",
   "version": "0.8.0",
-  "description": "Base Nuxt layer and configuration for Altafusion packages",
+  "description": "Non-UI Nuxt base layer: shared modules, TypeScript config and tsconfig template, dev-server helpers and a docus typecheck module",
   "license": "MIT",
   "homepage": "https://github.com/altafusion/fugue/tree/main/packages-platform/nuxt-base#readme",
   "bugs": {
