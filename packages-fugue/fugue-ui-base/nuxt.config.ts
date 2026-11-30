@@ -8,6 +8,7 @@
  */
 
 import { resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
 
 export default defineNuxtConfig({
   extends: ['@altafusion/nuxt-base'],
@@ -22,4 +23,14 @@ export default defineNuxtConfig({
   css: [
     resolve(__dirname, './assets/css/nuxt-ui.css'),
   ],
+
+  // Ship the `fonts` option types to every site that extends this layer (see types/nuxt-fonts.d.ts).
+  hooks: {
+    // `nodeReferences` is the project that type-checks `nuxt.config.ts` itself, which is where `fonts` is written.
+    'prepare:types': ({ references, nodeReferences }) => {
+      const path = fileURLToPath(new URL('./types/nuxt-fonts.d.ts', import.meta.url))
+      references.push({ path })
+      nodeReferences.push({ path })
+    },
+  },
 })
