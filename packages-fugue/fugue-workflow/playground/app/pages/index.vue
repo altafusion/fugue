@@ -13,7 +13,7 @@ useSeoMeta({
   <div class="mx-auto max-w-2xl space-y-6">
     <UPageHeader
       title="Fugue Workflow Playground"
-      description="This app extends only @altafusion/fugue-workflow — no product or shell packages — to prove the orchestrator layer is independently consumable (transitive fugue-ui / fugue-nuxt-ui only)."
+      description="This app extends only @altafusion/fugue-workflow — no product or shell packages — to prove the orchestrator layer is independently consumable (transitive fugue-ui / fugue-ui-base only)."
     />
 
     <p class="text-muted">

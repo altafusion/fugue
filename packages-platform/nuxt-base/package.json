@@ -40,7 +40,7 @@
     "vite": ">=6.0.0"
   },
   "dependencies": {
-    "@altafusion/eslint-config": "workspace:*",
+    "@altafusion/eslint-config-preset": "workspace:*",
     "@nuxt/kit": "catalog:apps",
     "defu": "catalog:utils",
     "nuxt": "catalog:apps",

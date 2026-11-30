@@ -1,6 +1,6 @@
 /**
  * Light/dark appearance for the fugue-theme layer (`fugue:theme` state).
- * Distinct from `useBrandTheme` in `@altafusion/shell` (Altafusion brand cookie / `[data-brand]`).
+ * Distinct from `useBrandTheme` in `@altafusion/fugue-app-shell` (Altafusion brand cookie / `[data-brand]`).
  */
 export function useTheme() {
   const theme = useState<'light' | 'dark'>('fugue:theme', () => 'dark')

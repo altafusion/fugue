@@ -36,7 +36,7 @@
     "nuxt": ">=4.0.0"
   },
   "dependencies": {
-    "@altafusion/fugue-nuxt-ui": "workspace:*",
+    "@altafusion/fugue-ui-base": "workspace:*",
     "@altafusion/nuxt-base": "workspace:*",
     "@iconify-json/lucide": "catalog:ui",
     "@iconify-json/simple-icons": "catalog:ui",
@@ -46,7 +46,7 @@
     "tailwindcss": "catalog:ui"
   },
   "devDependencies": {
-    "@altafusion/eslint-config": "workspace:*",
+    "@altafusion/eslint-config-preset": "workspace:*",
     "@types/node": "catalog:dev",
     "eslint": "catalog:dev",
     "nuxt": "catalog:apps",

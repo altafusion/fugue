@@ -1,5 +1,5 @@
 @import '@altafusion/fugue-theme/themes/tailwind.css';
-@import '@altafusion/shell/themes/tailwind-shell.css';
+@import '@altafusion/fugue-app-shell/themes/tailwind-shell.css';
 
 @layer base {
   /*

@@ -38,8 +38,8 @@ YAML: `app/workflows/user-onboarding.yaml`. Exercises:
 ## Coupling found
 
 1. **Pinia** — The layer used `defineStore` but did not register `@pinia/nuxt`; it only worked when another layer registered Pinia first. Fixed: `@pinia/nuxt` is now in the fugue-workflow layer.
-2. **Tailwind + Nuxt UI CSS** — Resolved: **`@altafusion/fugue-nuxt-ui`** registers the unbranded Tailwind root; playground extends only `@altafusion/fugue-workflow` and needs no local CSS entry.
-3. **`WorkflowWizardShell` layout** — Chrome (padding, shell slots) only renders when the shell gets a `layout` prop; product layouts often live in `@altafusion/shell`, so standalone apps need their own (playground: `app/layouts/default.vue`).
+2. **Tailwind + Nuxt UI CSS** — Resolved: **`@altafusion/fugue-ui-base`** registers the unbranded Tailwind root; playground extends only `@altafusion/fugue-workflow` and needs no local CSS entry.
+3. **`WorkflowWizardShell` layout** — Chrome (padding, shell slots) only renders when the shell gets a `layout` prop; product layouts often live in `@altafusion/fugue-app-shell`, so standalone apps need their own (playground: `app/layouts/default.vue`).
 4. **Text + `validate:` focus loss** — Per-keystroke validation set `isBusy`, which disabled inputs and dropped focus; fixed with `isInputBusy` on fields.
 
 ## Known wizard chrome (not fixed here)

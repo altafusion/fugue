@@ -2,7 +2,7 @@
  * Root Vitest configuration — centralized test runner
  *
  * Uses @altafusion/test-kit base config.
- * Project paths follow the package bucket layout (packages-platform, packages-product, packages-fugue, packages-consumer).
+ * Project paths follow the package bucket layout (packages-platform, packages-product, packages-fugue, packages-domain).
  *
  * Nuxt runtime tests: add `@nuxt/test-utils` to the app (catalog:testing), import
  * `defineVitestProject` from `@altafusion/test-kit/nuxt`, and merge `await defineVitestProject({...})`
@@ -18,7 +18,7 @@ type PackagePrefix =
   | `packages-platform/${string}`
   | `packages-product/${string}`
   | `packages-fugue/${string}`
-  | `packages-consumer/${string}`
+  | `packages-domain/${string}`
 
 /**
  * Vitest 5 inline projects inherit the root Vite + test config (`extends: true`).
@@ -99,16 +99,16 @@ export default defineConfig({
     projects: [
       packageProject('fugue-ui', 'packages-fugue/fugue-ui', 'happy-dom'),
       packageProject('fugue-storage', 'packages-fugue/fugue-storage', 'node'),
-      packageProject('fugue-simple-auth', 'packages-fugue/fugue-simple-auth', 'node'),
+      packageProject('fugue-access-gate', 'packages-fugue/fugue-access-gate', 'node'),
       // Nuxt compile-time flag; studio-mount.ts guards on it, so tests exercising it need it true.
-      { ...packageProject('fugue-content', 'packages-consumer/fugue-content', 'node'), define: { 'import.meta.client': true } },
+      { ...packageProject('fugue-content', 'packages-domain/fugue-content', 'node'), define: { 'import.meta.client': true } },
       packageProject('fugue-theme', 'packages-fugue/fugue-theme', 'node'),
       fugueWorkflowProject(),
-      packageProject('shell', 'packages-product/shell', 'happy-dom'),
+      packageProject('fugue-app-shell', 'packages-product/fugue-app-shell', 'happy-dom'),
       fugueDevtoolsProject(),
       packageProject('nuxt-base', 'packages-platform/nuxt-base', 'node'),
       packageProject('test-kit', 'packages-platform/test-kit', 'node'),
-      packageProject('msw', 'packages-platform/msw', 'happy-dom'),
+      packageProject('msw-mock-kit', 'packages-platform/msw-mock-kit', 'happy-dom'),
       vueHappyDomProject('fugue-content-site', 'templates/fugue-content-site'),
     ],
   },

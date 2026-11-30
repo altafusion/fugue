@@ -6,11 +6,11 @@ Nuxt layer for **generic** Vue UI primitives on Nuxt UI — part of the **Fugue*
 
 ```text
 @altafusion/fugue-ui
-  extends → @altafusion/fugue-nuxt-ui   unbranded Tailwind + @nuxt/ui + @nuxt/eslint
+  extends → @altafusion/fugue-ui-base   unbranded Tailwind + @nuxt/ui + @nuxt/eslint
               extends → @altafusion/nuxt-base
 ```
 
-Extend **`@altafusion/fugue-theme`** as a **sibling** when optional Fugue tokens are needed. **`@nuxt/eslint`** requires a direct extend of **`fugue-nuxt-ui`**, **`@altafusion/fugue-theme`**, or another layer that registers the module (see **`packages-platform/nuxt-base/modules.ts`**).
+Extend **`@altafusion/fugue-theme`** as a **sibling** when optional Fugue tokens are needed. **`@nuxt/eslint`** requires a direct extend of **`fugue-ui-base`**, **`@altafusion/fugue-theme`**, or another layer that registers the module (see **`packages-platform/nuxt-base/modules.ts`**).
 
 Portable brand helpers: **`@altafusion/fugue-ui/utils/brandTheme`**.
 
@@ -80,5 +80,5 @@ Direct **`@vueuse/core`** imports in this package. Do **not** add **`@vueuse/nux
 
 > **Local — do not copy-sync.** Repo wiring, ports, catalog keys, consuming apps, and docs-site links.
 
-- **`@altafusion/shell`** extends fugue-ui transitively; **`ShellSiteHeader`** + **`useShellSiteHeader()`** wire **`FugueAppHeader`** (**`visualStyle`**: `default`, `landing-fixed`, `landing-static`). Override **`ShellSiteHeader`** only for extra slots (e.g. Studio edit).
-- **`packages-consumer/fugue-content`**, **`templates/fugue-content-site`**.
+- **`@altafusion/fugue-app-shell`** extends fugue-ui transitively; **`ShellSiteHeader`** + **`useShellSiteHeader()`** wire **`FugueAppHeader`** (**`visualStyle`**: `default`, `landing-fixed`, `landing-static`). Override **`ShellSiteHeader`** only for extra slots (e.g. Studio edit).
+- **`packages-domain/fugue-content`**, **`templates/fugue-content-site`**.

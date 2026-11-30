@@ -24,7 +24,7 @@
   "dependencies": {
     "@altafusion/fugue-content": "workspace:*",
     "@altafusion/fugue-theme": "workspace:*",
-    "@altafusion/shell": "workspace:*",
+    "@altafusion/fugue-app-shell": "workspace:*",
     "@iconify-json/lucide": "catalog:ui",
     "@vue/server-renderer": "catalog:apps",
     "better-sqlite3": "catalog:content",
@@ -32,7 +32,7 @@
     "vue": "catalog:apps"
   },
   "devDependencies": {
-    "@altafusion/eslint-config": "workspace:*",
+    "@altafusion/eslint-config-preset": "workspace:*",
     "@altafusion/nuxt-base": "workspace:*",
     "@altafusion/test-kit": "workspace:*",
     "debug": "catalog:utils",

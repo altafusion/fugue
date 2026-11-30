@@ -4,14 +4,14 @@ Starter for **Fugue Content sites** on the product layer chain.
 
 **Workspace package:** `@altafusion/fugue-content-site-template` at `templates/fugue-content-site/`.
 
-**Architecture:** **[Fugue Content](/fugue-content)** in developer-docs · layer README: `packages-consumer/fugue-content/README.md`.
+**Architecture:** **[Fugue Content](/fugue-content)** in developer-docs · layer README: `packages-domain/fugue-content/README.md`.
 
 ## Layer stack
 
 ```text
 createAppConfig → app extends fugue-theme + shell + Fugue Content → app (content/, branding)
-shell → fugue-ui → fugue-nuxt-ui → nuxt-base
-fugue-theme → fugue-nuxt-ui → nuxt-base
+shell → fugue-ui → fugue-ui-base → nuxt-base
+fugue-theme → fugue-ui-base → nuxt-base
 ```
 
 ## What this template owns
@@ -19,8 +19,8 @@ fugue-theme → fugue-nuxt-ui → nuxt-base
 | Owns | From layers |
 |------|-------------|
 | `content/**` — sample markdown (`content/en/`, `content/es/` when i18n enabled) | `@altafusion/fugue-content` — Content module, MDC blocks, catch-all routes, optional i18n |
-| `i18n/locales/*.yaml` — UI chrome strings | `@altafusion/shell` — header, footer, layouts, **`ShellLangToggle`** |
-| `app/app.config.ts` — brand + Nuxt UI tokens | `@altafusion/shell` — header, footer, layouts |
+| `i18n/locales/*.yaml` — UI chrome strings | `@altafusion/fugue-app-shell` — header, footer, layouts, **`ShellLangToggle`** |
+| `app/app.config.ts` — brand + Nuxt UI tokens | `@altafusion/fugue-app-shell` — header, footer, layouts |
 | `app/assets/css/main.css` — Tailwind + Nuxt UI entry | `@altafusion/fugue-theme` — `@nuxt/ui`, base tokens |
 | `nuxt.config.ts` — thin `defineFugueContentSite` entry | `@altafusion/nuxt-base` — shared app defaults, browser reuse |
 | `site.config.ts` — theme, identity, content, Studio, dev sections | `@altafusion/fugue-content/site-config-registry` — `fugueContentStudioSection()` |
@@ -50,7 +50,7 @@ Full guide: **`/fugue-content/extension-model`** in developer-docs.
 
 1. **`palette.ts`** — export **`sitePalette`** (generic name); set app-specific `id`, `theme`, and colors inside the object (see the example palette in the template).
 2. **`site.config.ts`** → **`siteConfigTheme`** — `siteConfigThemeFromPalette(sitePalette)` loads app-local `~/assets/css/themes/{theme}-theme.css`.
-3. **`app/assets/css/main.css`** — imports `@altafusion/fugue-theme/themes/tailwind.css` and `@altafusion/shell/themes/tailwind-shell.css`.
+3. **`app/assets/css/main.css`** — imports `@altafusion/fugue-theme/themes/tailwind.css` and `@altafusion/fugue-app-shell/themes/tailwind-shell.css`.
 4. **`app/app.config.ts`** — `mirrorAppUiThemeFromPalette(sitePalette)` (no manual mirror of `primary` / `gray`); `header.visualStyle: 'default'` for this template.
 
 **Dark canvas:** this template ships **`darkCanvas: 'black'`** in **`palette.ts`** and **`content/{locale}/settings/site.yml`** → `theme.darkCanvas`. Use `gray` for the default gray-900 stack. The **`@altafusion/fugue-theme`** dark-canvas plugin sets `html[data-dark-canvas]` at runtime.
@@ -71,7 +71,7 @@ header: {
 },
 ```
 
-Chrome CSS loads from **`@altafusion/shell`** (`landing-header.css`, `shell-chrome.css`). Override menu weight/spacing via CSS vars on `.landing-header` in `main.css` or your token file.
+Chrome CSS loads from **`@altafusion/fugue-app-shell`** (`landing-header.css`, `shell-chrome.css`). Override menu weight/spacing via CSS vars on `.landing-header` in `main.css` or your token file.
 
 ## Branding and favicon
 
@@ -200,6 +200,6 @@ specific to your site.
 |--------------------|-----|
 | **`templates/docus-site`** | Gated or public **documentation** (Docus + Studio) |
 | **`@altafusion/fugue-content`** | Content engine, layouts, MDC blocks |
-| **`@altafusion/shell`** | Site chrome |
+| **`@altafusion/fugue-app-shell`** | Site chrome |
 
 Do not use Docus for consumer marketing sites — see **[Options analysis](/fugue-content/options-analysis)**.

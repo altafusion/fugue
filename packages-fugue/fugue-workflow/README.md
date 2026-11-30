@@ -8,12 +8,12 @@ Public API: import engine types and registry hooks via **`#orchestrator`**. Rout
 
 ```text
 @altafusion/fugue-workflow
-  extends → @altafusion/fugue-ui → @altafusion/fugue-nuxt-ui
+  extends → @altafusion/fugue-ui → @altafusion/fugue-ui-base
   modules → @pinia/nuxt
   alias    → #orchestrator
 ```
 
-For **`@nuxt/eslint`**, directly extend **`@altafusion/fugue-nuxt-ui`**, **`@altafusion/fugue-ui`**, **`@altafusion/fugue-theme`**, or any layer that registers **`@nuxt/eslint`** (see **`packages-platform/nuxt-base/modules.ts`**).
+For **`@nuxt/eslint`**, directly extend **`@altafusion/fugue-ui-base`**, **`@altafusion/fugue-ui`**, **`@altafusion/fugue-theme`**, or any layer that registers **`@nuxt/eslint`** (see **`packages-platform/nuxt-base/modules.ts`**).
 
 ## Usage
 

@@ -20,7 +20,7 @@ extends: ['docus'] + nuxt-studio + local Studio chrome (Edit Content)
 | `app/components/app/AppHeader.vue` | **`<DocusEditContent />`** (local) |
 | `nuxt.config.ts` | `studio.repository`, `@altafusion/nuxt-base` dev ports |
 
-**Optional read gate:** extend **`@altafusion/fugue-simple-auth`** on the app — see the fugue-simple-auth README.
+**Optional read gate:** extend **`@altafusion/fugue-access-gate`** on the app — see the fugue-access-gate README.
 
 
 ## Use in this monorepo
@@ -38,4 +38,4 @@ Default dev port **8002** (`templateDevPorts.docusSite`). Standalone extract: **
 - [ ] Google OAuth app + PAT on Netlify **Functions**
 - [ ] SSR deploy (bundled `server` function in Netlify summary)
 
-If you add **`fugue-simple-auth`**: `{PREFIX}_ACCESS_KEY` on Functions, `{PREFIX}_AUTH_ENABLED` on Builds — **`/docs-site/setup/requirements`**.
+If you add **`fugue-access-gate`**: `{PREFIX}_ACCESS_KEY` on Functions, `{PREFIX}_AUTH_ENABLED` on Builds — **`/docs-site/setup/requirements`**.

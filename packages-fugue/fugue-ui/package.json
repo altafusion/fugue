@@ -33,12 +33,12 @@
     "vue": "^3.5.0"
   },
   "dependencies": {
-    "@altafusion/fugue-nuxt-ui": "workspace:*",
+    "@altafusion/fugue-ui-base": "workspace:*",
     "@vueuse/core": "catalog:ui",
     "tailwind-merge": "^3.7.1"
   },
   "devDependencies": {
-    "@altafusion/eslint-config": "workspace:*",
+    "@altafusion/eslint-config-preset": "workspace:*",
     "@altafusion/nuxt-base": "workspace:*",
     "@nuxt/ui": "catalog:ui",
     "@types/node": "catalog:dev",

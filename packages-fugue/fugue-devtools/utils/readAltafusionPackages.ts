@@ -3,7 +3,7 @@ import { join } from 'node:path'
 
 /**
  * Build-time only (it imports `node:fs`, so only `nuxt.config.ts` may import it): the `@altafusion/*` packages a site has
- * installed, as `{ '@altafusion/shell': '0.6.3' }`, read from `<rootDir>/node_modules/@altafusion/*\/package.json`.
+ * installed, as `{ '@altafusion/fugue-app-shell': '0.6.3' }`, read from `<rootDir>/node_modules/@altafusion/*\/package.json`.
  */
 export function readAltafusionPackages(rootDir: string): Record<string, string> {
   const scopeDir = join(rootDir, 'node_modules', '@altafusion')

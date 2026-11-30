@@ -4,16 +4,16 @@ Cross-app reusable packages — generic UI, utilities, and tooling that **consum
 
 | Package | Description |
 |---------|-------------|
-| **`fugue-nuxt-ui/`** | `@altafusion/fugue-nuxt-ui` — unbranded `@nuxt/ui` + `@nuxt/eslint` base |
+| **`fugue-ui-base/`** | `@altafusion/fugue-ui-base` — unbranded `@nuxt/ui` + `@nuxt/eslint` base |
 | **`fugue-theme/`** | `@altafusion/fugue-theme` — optional tokens, theme CSS, Tailwind entry |
 | **`fugue-ui/`** | `@altafusion/fugue-ui` — generic Vue primitives (`CopyToClipboard`, `TileSelector`, …) |
 | **`fugue-workflow/`** | `@altafusion/fugue-workflow` — workflow orchestrator layer (+ `playground/`) |
 | **`fugue-devtools/`** | `@altafusion/fugue-devtools` — non-modal dev tools drawer |
-| **`fugue-simple-auth/`** | `@altafusion/fugue-simple-auth` — access-key gate (Altafusion-only) |
+| **`fugue-access-gate/`** | `@altafusion/fugue-access-gate` — access-key gate (Altafusion-only) |
 | **`fugue-storage/`** | `@altafusion/fugue-storage` — namespaced localStorage (VueUse-backed) |
 
-Examples (future): shared composables, product adapters in `packages-consumer/`.
+Examples (future): shared composables, product adapters in `packages-domain/`.
 
-**Dependency rule:** may depend on `packages-platform/*`. Must not depend on `packages-product/*` or `packages-consumer/*`.
+**Dependency rule:** may depend on `packages-platform/*`. Must not depend on `packages-product/*` or `packages-domain/*`.
 
 See [README.packages.md](../README.packages.md) for the full bucket layout.

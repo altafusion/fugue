@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { BrandId } from '@altafusion/shell/utils/altafusionBrandTheme'
+import type { BrandId } from '@altafusion/fugue-app-shell/utils/altafusionBrandTheme'
 
 const { brand, setBrand, brands } = useBrandTheme()
 

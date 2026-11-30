@@ -1,4 +1,4 @@
-# yaml-language-server: $schema=../../../../../packages-consumer/fugue-content/schemas/site-settings.schema.json
+# yaml-language-server: $schema=../../../../../packages-domain/fugue-content/schemas/site-settings.schema.json
 address:
   street: 123 Calle Demo
   city: Austin

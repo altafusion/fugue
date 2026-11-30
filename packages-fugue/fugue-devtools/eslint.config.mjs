@@ -1,4 +1,4 @@
 // @ts-check
-import { createStrictVuePackageEslintConfig } from '@altafusion/eslint-config'
+import { createStrictVuePackageEslintConfig } from '@altafusion/eslint-config-preset'
 
 export default createStrictVuePackageEslintConfig()

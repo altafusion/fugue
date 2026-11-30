@@ -4,7 +4,7 @@ The `@altafusion/*` stack packages are public on npm under the MIT license. A si
 dependency, with no token and no registry setting:
 
 ```sh
-pnpm add @altafusion/shell
+pnpm add @altafusion/fugue-app-shell
 ```
 
 The nine packages are released as one fixed group, so they always share a version (see `.changeset/README.md`).
