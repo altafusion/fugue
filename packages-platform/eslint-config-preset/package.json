@@ -1,7 +1,7 @@
 {
   "name": "@altafusion/eslint-config-preset",
   "type": "module",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "description": "Shared ESLint config factories and stylistic defaults for Altafusion packages",
   "license": "MIT",
   "homepage": "https://github.com/altafusion/fugue/tree/main/packages-platform/eslint-config-preset#readme",
