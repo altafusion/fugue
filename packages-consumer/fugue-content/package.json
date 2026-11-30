@@ -21,6 +21,7 @@
     "./define-site": "./lib/define-site.ts",
     "./site-config-registry": "./lib/site-config-registry.ts",
     "./qe-tools": "./lib/qe-tools/index.ts",
+    "./qe-tools/site-reset": "./lib/qe-tools/site-reset.ts",
     "./qe-tools/studio-drafts": "./lib/qe-tools/studio-drafts.ts",
     "./types": "./types/site.ts"
   },

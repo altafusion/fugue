@@ -341,9 +341,11 @@ qeTools.help()
 await qeTools.studioDrafts.list()
 ```
 
+**`siteReset`** starts fresh when stale state is suspected (a missing Edit button, a stuck Studio): `await qeTools.siteReset.run()` signs out of Studio on the server (`DELETE /__nuxt_studio/auth/session`, the only way to clear the HttpOnly session cookie), then clears this origin's cookies, local and session storage, IndexedDB, Cache Storage and service workers, and prints a per-step table. Add `{ reload: true }` to reload when done. Close the Studio panel first: it holds its draft databases open, so those report as still open until a reload (run it again). It signs you out of everything on the origin and never touches other origins. The drawer has the same thing as the **Site Reset** section.
+
 Optional discovery: add **`?qetools`** to the URL. If the site also extends **`@altafusion/fugue-devtools`** and mounts `<DevToolsPanel />`, the drawer opens and shows **Studio drafts** (list and delete, a *privileged* section, so it shows in development or when the site's `setAccessResolver` allows it). Without devtools, the help text prints to the console on load (still requires DevTools open).
 
-Import in code: **`@altafusion/fugue-content/qe-tools`** or **`@altafusion/fugue-content/qe-tools/studio-drafts`**.
+Import in code: **`@altafusion/fugue-content/qe-tools`** or **`@altafusion/fugue-content/qe-tools/studio-drafts`** or **`@altafusion/fugue-content/qe-tools/site-reset`**.
 
 Developer-docs: **[User Content Workflows — qeTools](/fugue-content/starter-template/user-content-workflows#qetools-operator-console)** · **[User Guide — Undo and Recover](/fugue-content/user-guide/undo-and-recover)** · **[Priority Compass — Editing Pilot](/priority-compass/now)**.
 
