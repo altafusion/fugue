@@ -38,8 +38,15 @@ DEPRECATIONS=(
 
 # Always the public registry: the owner's default registry is an internal mirror.
 # --prefer-online: dist-tags can lag a minute or two after a publish.
+# Returns 0 if the name exists, 1 only on a real 404. Any other failure (network, 403, auth) aborts,
+# so an outage is never mistaken for "name is free".
 exists() {
-  npm view "$1" name --registry "$REGISTRY" --prefer-online >/dev/null 2>&1
+  local out
+  if out="$(npm view "$1" name --registry "$REGISTRY" --prefer-online 2>&1)"; then return 0; fi
+  if grep -q "E404" <<<"$out"; then return 1; fi
+  echo "Cannot tell whether $1 exists (not a 404):" >&2
+  echo "$out" | head -3 >&2
+  exit 2
 }
 
 cmd_status() {
