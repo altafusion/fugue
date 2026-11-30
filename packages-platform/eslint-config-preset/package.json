@@ -3,6 +3,13 @@
   "type": "module",
   "version": "0.9.1",
   "description": "Shared ESLint config factories and stylistic defaults for Altafusion packages",
+  "keywords": [
+    "eslint",
+    "eslint-config",
+    "eslint-preset",
+    "antfu",
+    "altafusion"
+  ],
   "license": "MIT",
   "homepage": "https://github.com/altafusion/fugue/tree/main/packages-platform/eslint-config-preset#readme",
   "bugs": {

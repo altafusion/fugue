@@ -1,5 +1,7 @@
 # @altafusion/fugue-access-gate
 
+> Formerly published as **`@altafusion/fugue-simple-auth`**. That name is deprecated; install this one.
+
 Optional **access-key gate** for Nuxt apps: env-driven secret, signed session cookie, SSR-safe Netlify deploy.
 
 Design notes: **`DESIGN.md`**.

@@ -1,5 +1,7 @@
 # @altafusion/fugue-ui-base
 
+> Formerly published as **`@altafusion/fugue-nuxt-ui`**. That name is deprecated; install this one.
+
 Unbranded Nuxt UI + Tailwind base for the Fugue family — **`@nuxt/ui`**, **`@nuxt/eslint`**, no product fonts or brand tokens.
 
 ## Stack

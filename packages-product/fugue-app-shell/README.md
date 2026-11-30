@@ -1,5 +1,7 @@
 # @altafusion/fugue-app-shell
 
+> Formerly published as **`@altafusion/shell`**. That name is deprecated; install this one.
+
 Nuxt layer: **site chrome** and **product page chrome** for consumer apps.
 
 ## Layouts

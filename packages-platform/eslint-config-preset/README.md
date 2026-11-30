@@ -1,5 +1,7 @@
 # @altafusion/eslint-config-preset
 
+> Formerly published as **`@altafusion/eslint-config`**. That name is deprecated; install this one.
+
 Platform-tier ESLint factories on **`@antfu/eslint-config`** — stylistic defaults stay aligned with **`sharedModuleConfig.eslint`** in **`@altafusion/nuxt-base`** (consumed by **`@nuxt/eslint`**).
 
 **Hybrid:** Nuxt apps use **`@nuxt/eslint`** via a layer they directly extend; packages run standalone **`eslint .`** with the factories below.

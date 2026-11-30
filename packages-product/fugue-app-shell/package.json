@@ -3,6 +3,14 @@
   "type": "module",
   "version": "0.9.1",
   "description": "Site chrome layer on fugue-ui: layouts, header/footer, nav composables and a runtime brand switcher. No fonts; sites own typography",
+  "keywords": [
+    "nuxt",
+    "nuxt-layer",
+    "layout",
+    "site-shell",
+    "fugue",
+    "shell"
+  ],
   "license": "MIT",
   "homepage": "https://github.com/altafusion/fugue/tree/main/packages-product/fugue-app-shell#readme",
   "bugs": {
