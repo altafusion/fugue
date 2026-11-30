@@ -78,7 +78,7 @@ cmd_placeholders() {
 }
 JSON
     echo "publish  $name@$PLACEHOLDER_VERSION"
-    (cd "$dir" && npm publish --access public --tag "$PLACEHOLDER_TAG" --registry "$REGISTRY" "${dry[@]}")
+    (cd "$dir" && npm publish --access public --tag "$PLACEHOLDER_TAG" --registry "$REGISTRY" ${dry[@]+"${dry[@]}"})
   done
 }
 
