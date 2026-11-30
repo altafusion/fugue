@@ -1,5 +1,15 @@
 # @altafusion/fugue-content
 
+## 0.6.6
+
+### Patch Changes
+
+- 2b1ecc7: Stop `mountNuxtStudioClient()` from appending a second `<nuxt-studio>` element. The mounted check ran before `await import('nuxt-studio/app')` but not after, so two near-simultaneous callers (for example the Edit button and `studio:document:edit`) could each append one. The check is now repeated right before `appendChild`.
+- @altafusion/fugue-simple-auth@0.6.6
+  - @altafusion/fugue-theme@0.6.6
+  - @altafusion/nuxt-base@0.6.6
+  - @altafusion/shell@0.6.6
+
 ## 0.6.5
 
 ### Patch Changes
