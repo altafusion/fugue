@@ -96,7 +96,7 @@ cmd_deprecate() {
     read -r old new <<<"$pair"
     # Refuse until the new name has a real release, so nobody is pointed at a placeholder.
     latest="$(npm view "$new" dist-tags.latest --registry "$REGISTRY" --prefer-online 2>/dev/null || true)"
-    if [[ -z "$latest" || "$latest" == "$PLACEHOLDER_VERSION" ]]; then
+    if [[ -z "$latest" || "$latest" == 0.0.0-* ]]; then
       echo "skip     $old: $new has no real release yet" >&2
       continue
     fi
