@@ -2,6 +2,7 @@ import type { Component } from 'vue'
 import { createQeTools } from '../../lib/qe-tools'
 import { canUsePrivilegedDevTools } from '../../lib/qe-tools/access'
 import FugueContentQeToolsDrafts from '../components/FugueContentQeToolsDrafts.vue'
+import FugueContentQeToolsSiteReset from '../components/FugueContentQeToolsSiteReset.vue'
 
 const QE_TOOLS_URL_PARAM = 'qetools'
 
@@ -27,8 +28,8 @@ function hasQeToolsUrlParam(): boolean {
 
 /**
  * Registers `window.qeTools` for operator troubleshooting (dev + production).
- * When `@altafusion/fugue-devtools` is installed, the drawer is the UI over it: the Studio drafts become a (privileged)
- * section and `?qetools` opens the drawer. Without it, `?qetools` or `?qetools=1` prints the console help on load.
+ * When `@altafusion/fugue-devtools` is installed, the drawer is the UI over it: the Studio drafts and Site Reset become (privileged)
+ * sections and `?qetools` opens the drawer. Without it, `?qetools` or `?qetools=1` prints the console help on load.
  * The section is privileged, so this plugin also lets a signed-in Studio editor see it in production (in development it shows
  * for everyone). A site that wants a stricter or wider rule calls `setAccessResolver` itself after this runs. The gate is a
  * convenience, not security: the section only touches this browser's own drafts.
@@ -52,6 +53,13 @@ export default defineNuxtPlugin({
           label: 'Studio Drafts',
           order: -10,
           component: FugueContentQeToolsDrafts,
+          access: 'privileged'
+        })
+        devtools.registerSection({
+          id: 'site-reset',
+          label: 'Site Reset',
+          order: -5,
+          component: FugueContentQeToolsSiteReset,
           access: 'privileged'
         })
         return
