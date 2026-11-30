@@ -1,5 +1,12 @@
 # @altafusion/fugue-ui
 
+## 0.9.1
+
+### Patch Changes
+
+- Updated dependencies [3bea6c3]
+  - @altafusion/fugue-ui-base@0.9.1
+
 ## 0.9.0
 
 ### Patch Changes

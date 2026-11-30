@@ -1,7 +1,7 @@
 {
   "name": "@altafusion/fugue-theme",
   "type": "module",
-  "version": "0.9.0",
+  "version": "0.9.1",
   "description": "Optional neutral theme layer on fugue-ui-base: tokens, theme CSS, Tailwind entry, dark canvas. Sites override tokens and fonts with their own brand",
   "license": "MIT",
   "homepage": "https://github.com/altafusion/fugue/tree/main/packages-fugue/fugue-theme#readme",
