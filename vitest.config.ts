@@ -100,7 +100,8 @@ export default defineConfig({
       packageProject('fugue-ui', 'packages-fugue/fugue-ui', 'happy-dom'),
       packageProject('fugue-storage', 'packages-fugue/fugue-storage', 'node'),
       packageProject('fugue-simple-auth', 'packages-fugue/fugue-simple-auth', 'node'),
-      packageProject('fugue-content', 'packages-consumer/fugue-content', 'node'),
+      // Nuxt compile-time flag; studio-mount.ts guards on it, so tests exercising it need it true.
+      { ...packageProject('fugue-content', 'packages-consumer/fugue-content', 'node'), define: { 'import.meta.client': true } },
       packageProject('fugue-theme', 'packages-fugue/fugue-theme', 'node'),
       fugueWorkflowProject(),
       packageProject('shell', 'packages-product/shell', 'happy-dom'),
