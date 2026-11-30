@@ -49,6 +49,39 @@ jobs:
         env:
           NPM_CONFIG_PROVENANCE: 'true'
 
+      # Keeps the public starter repo (altafusion/fugue-content-site-template) in step with templates/fugue-content-site
+      # after a release, by opening a PR there (scripts/sync-starter.mjs). Needs the repo secret STARTER_REPO_TOKEN: a
+      # fine-grained PAT with Contents and Pull requests write on that repo. Without it this step only prints a notice.
+      # Never fails the release. Untested until the first release after the secret exists.
+      - name: Sync the starter template repo
+        if: steps.changesets.outputs.published == 'true'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.STARTER_REPO_TOKEN }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then echo "::notice::STARTER_REPO_TOKEN is not set; skipping the starter sync"; exit 0; fi
+          version=$(node -p "require('./packages-domain/fugue-content/package.json').version")
+          git clone --depth 1 "https://x-access-token:${GH_TOKEN}@github.com/altafusion/fugue-content-site-template.git" ../starter
+          node scripts/sync-starter.mjs --target ../starter
+          cd ../starter
+          if [ -z "$(git status --porcelain)" ]; then echo "Starter already in sync"; exit 0; fi
+          # The versions just published can take a minute to resolve, so retry the lockfile refresh.
+          for attempt in 1 2 3 4 5; do
+            pnpm install --lockfile-only && break
+            [ "$attempt" = 5 ] && exit 1
+            sleep 60
+          done
+          branch="sync/fugue-${version}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$branch"
+          git add -A
+          git commit -m "chore: sync with fugue ${version}"
+          git push origin "$branch"
+          gh pr create --repo altafusion/fugue-content-site-template --head "$branch" --base main \
+            --title "chore: sync with fugue ${version}" \
+            --body "Automated sync from altafusion/fugue templates/fugue-content-site at ${version} (scripts/sync-starter.mjs)."
+
       # Runs started by the version PR's own pull_request event wait at action_required for someone to approve them, so
       # the required "Lint and test" check never starts by itself. A workflow_dispatch run started with GITHUB_TOKEN is
       # allowed and needs no approval, and reports the same check on the PR's head commit.

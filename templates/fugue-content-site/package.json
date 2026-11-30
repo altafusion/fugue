@@ -22,9 +22,10 @@
     "typecheck": "node ../../packages-platform/nuxt-base/dev/nuxt-cli.mjs typecheck"
   },
   "dependencies": {
-    "@altafusion/fugue-content": "workspace:*",
-    "@altafusion/fugue-theme": "workspace:*",
     "@altafusion/fugue-app-shell": "workspace:*",
+    "@altafusion/fugue-content": "workspace:*",
+    "@altafusion/fugue-devtools": "workspace:*",
+    "@altafusion/fugue-theme": "workspace:*",
     "@iconify-json/lucide": "catalog:ui",
     "@vue/server-renderer": "catalog:apps",
     "better-sqlite3": "catalog:content",
