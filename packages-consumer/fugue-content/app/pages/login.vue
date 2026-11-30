@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import { resolveFugueContentLoginRedirect } from '../../lib/login-redirect'
+import { openFugueContentStudioEditorPanel } from '../../lib/studio-auto-open'
+import { markStudioOpenAfterSignIn } from '../../lib/studio-open-flag'
 
 definePageMeta({
   layout: false,
@@ -22,6 +24,7 @@ useSeoMeta({
 const started = ref(false)
 
 function goToStudioOAuth(redirectPath: string) {
+  markStudioOpenAfterSignIn()
   const redirect = encodeURIComponent(redirectPath)
   window.location.assign(`${studioConfig!.route}?redirect=${redirect}`)
 }
@@ -36,6 +39,7 @@ async function completeStudioLogin() {
   started.value = true
 
   if (isAuthenticated.value) {
+    await openFugueContentStudioEditorPanel()
     await navigateTo(redirectTo.value)
     return
   }

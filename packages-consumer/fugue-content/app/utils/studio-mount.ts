@@ -39,14 +39,9 @@ async function ensureStudioHostReady(): Promise<boolean> {
   return waitForStudioHost()
 }
 
-/** Attach `<nuxt-studio>` when the host is ready (nuxt-studio `studio.client` plugin). */
-export async function mountNuxtStudioClient(): Promise<boolean> {
-  if (!import.meta.client)
-    return false
+let mountInFlight: Promise<boolean> | null = null
 
-  if (isNuxtStudioMounted())
-    return true
-
+async function runMountNuxtStudioClient(): Promise<boolean> {
   const config = useRuntimeConfig().public.studio
   if (!config?.repository)
     return false
@@ -58,15 +53,35 @@ export async function mountNuxtStudioClient(): Promise<boolean> {
     return false
   }
 
-  if (isNuxtStudioMounted())
-    return true
-
   try {
     await import('nuxt-studio/app')
-    document.body.appendChild(document.createElement('nuxt-studio'))
+
+    // Another caller may have mounted while the import was pending; never append a second element.
+    if (!isNuxtStudioMounted())
+      document.body.appendChild(document.createElement('nuxt-studio'))
+
     return isNuxtStudioMounted()
   } catch (error) {
     console.error('[fugue-content-site] Failed to open Nuxt Studio UI:', error)
     return false
   }
+}
+
+/**
+ * Attach `<nuxt-studio>` when the host is ready (nuxt-studio `studio.client` plugin).
+ * Single-flight: concurrent callers share one in-flight attempt, and the mounted check is
+ * repeated right before `appendChild`, so two calls can never append two elements.
+ */
+export function mountNuxtStudioClient(): Promise<boolean> {
+  if (!import.meta.client)
+    return Promise.resolve(false)
+
+  if (isNuxtStudioMounted())
+    return Promise.resolve(true)
+
+  mountInFlight ??= runMountNuxtStudioClient().finally(() => {
+    mountInFlight = null
+  })
+
+  return mountInFlight
 }
