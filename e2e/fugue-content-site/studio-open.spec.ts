@@ -1,22 +1,77 @@
+import type { BrowserContext, Page } from '@playwright/test'
 import { expect, test } from '@playwright/test'
 
 const BASE = 'http://localhost:8001'
+const FLAG = 'fugue-content:open-studio-after-sign-in'
+const SETTLE_MS = 2000
 
-// The static preview has no Studio server, so this only exercises the client mount path:
-// cookie + flag present on load must never produce more than one <nuxt-studio>.
+/**
+ * The static preview has no Studio server, so these specs fake the two things the client needs:
+ * the `studio-session-check` cookie plus `/__nuxt_studio/auth/session`, and a `window.useStudioHost`
+ * stub (the real host would need GitHub). That exercises the real mount path in `studio-mount.ts`
+ * and the plugin's flag logic, not Studio itself or the OAuth round trip.
+ */
+async function signInAsEditor(context: BrowserContext, page: Page) {
+  await context.addCookies([{ name: 'studio-session-check', value: 'true', url: BASE }])
+  await page.route('**/__nuxt_studio/auth/session', route => route.fulfill({
+    json: { user: { email: 'editor@example.com', name: 'Editor' } },
+  }))
+  await page.addInitScript(() => {
+    (window as unknown as { useStudioHost: () => object }).useStudioHost = () => ({})
+  })
+}
+
+/** Set the post-sign-in flag on the first document only, so a later reload does not re-seed it. */
+async function seedFlagOnce(page: Page) {
+  await page.addInitScript((flag) => {
+    if (sessionStorage.getItem('e2e-seeded'))
+      return
+
+    sessionStorage.setItem('e2e-seeded', '1')
+    sessionStorage.setItem(flag, '1')
+  }, FLAG)
+}
+
 test.describe('studio open after sign-in', () => {
-  test('mounts at most one nuxt-studio element when cookie and flag are set', async ({ page, context }) => {
-    await context.addCookies([{ name: 'studio-session-check', value: 'true', url: BASE }])
-    await page.addInitScript(() => {
-      sessionStorage.setItem('fugue-content:open-studio-after-sign-in', '1')
-    })
+  test('mounts exactly one nuxt-studio when cookie and flag are set, and consumes the flag', async ({ page, context }) => {
+    await signInAsEditor(context, page)
+    await seedFlagOnce(page)
 
     await page.goto(`${BASE}/`)
-    await page.waitForLoadState('networkidle')
-    await page.waitForTimeout(3000)
 
-    expect(await page.locator('nuxt-studio').count()).toBeLessThanOrEqual(1)
-    // The flag is consumed on ready and must not survive to re-open on a later load.
-    expect(await page.evaluate(() => sessionStorage.getItem('fugue-content:open-studio-after-sign-in'))).toBeNull()
+    await expect(page.locator('nuxt-studio')).toHaveCount(1, { timeout: 15_000 })
+    // A duplicate append would land shortly after the first one.
+    await page.waitForTimeout(SETTLE_MS)
+    await expect(page.locator('nuxt-studio')).toHaveCount(1)
+    expect(await page.evaluate(flag => sessionStorage.getItem(flag), FLAG)).toBeNull()
+  })
+
+  test('a plain reload does not reopen Studio', async ({ page, context }) => {
+    await signInAsEditor(context, page)
+    await seedFlagOnce(page)
+
+    await page.goto(`${BASE}/`)
+    await expect(page.locator('nuxt-studio')).toHaveCount(1, { timeout: 15_000 })
+
+    await page.reload()
+    await page.waitForTimeout(SETTLE_MS)
+    await expect(page.locator('nuxt-studio')).toHaveCount(0)
+  })
+
+  test('does not open without the flag, even with a session cookie', async ({ page, context }) => {
+    await signInAsEditor(context, page)
+
+    await page.goto(`${BASE}/`)
+    await page.waitForTimeout(SETTLE_MS)
+    await expect(page.locator('nuxt-studio')).toHaveCount(0)
+  })
+
+  test('clears the flag but does not open without the session cookie', async ({ page }) => {
+    await seedFlagOnce(page)
+
+    await page.goto(`${BASE}/`)
+    await page.waitForTimeout(SETTLE_MS)
+    await expect(page.locator('nuxt-studio')).toHaveCount(0)
+    expect(await page.evaluate(flag => sessionStorage.getItem(flag), FLAG)).toBeNull()
   })
 })
