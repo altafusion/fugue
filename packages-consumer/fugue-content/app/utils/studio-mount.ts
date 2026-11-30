@@ -63,7 +63,11 @@ export async function mountNuxtStudioClient(): Promise<boolean> {
 
   try {
     await import('nuxt-studio/app')
-    document.body.appendChild(document.createElement('nuxt-studio'))
+
+    // Another caller may have mounted while the import was pending; never append a second element.
+    if (!isNuxtStudioMounted())
+      document.body.appendChild(document.createElement('nuxt-studio'))
+
     return isNuxtStudioMounted()
   } catch (error) {
     console.error('[fugue-content-site] Failed to open Nuxt Studio UI:', error)
