@@ -1,5 +1,25 @@
 # @altafusion/fugue-content
 
+## 0.9.0
+
+### Minor Changes
+
+- 5470fe8: Typography now belongs to the site, not to a layer. **Sites that relied on the shell's Noto fonts must declare them.**
+  
+  - `fugue-app-shell` no longer declares the Noto Sans, Noto Sans Display and DM Mono families, and `themes/tailwind-shell.css` no longer sets `--font-*`. The runtime brand switcher (`useBrandTheme`, the `brand-theme` plugin, `brand-variants.css`) stays.
+  - `fugue-theme` defaults to neutral system fonts. A site sets `--site-font-sans`, `--site-font-heading`, `--site-font-serif` and `--site-font-mono` in its own unlayered `:root`, and declares families in `fonts.families` in its `nuxt.config`. See `templates/fugue-content-site`.
+  - Why: layer array config concatenates and cannot be subtracted, so brand fonts in a layer could not be replaced by a site.
+  - Package descriptions rewritten to say what each layer adds and extends.
+
+### Patch Changes
+
+- Updated dependencies [5470fe8]
+- Updated dependencies [95b58c2]
+  - @altafusion/fugue-app-shell@0.9.0
+  - @altafusion/fugue-theme@0.9.0
+  - @altafusion/fugue-access-gate@0.9.0
+  - @altafusion/nuxt-base@0.9.0
+
 ## 0.8.0
 
 ### Minor Changes

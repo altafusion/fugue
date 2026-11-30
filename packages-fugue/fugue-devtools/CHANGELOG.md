@@ -1,5 +1,12 @@
 # @altafusion/fugue-devtools
 
+## 0.9.0
+
+### Patch Changes
+
+- 95b58c2: Import the persist types by relative path inside the layer, so a site that extends the layer from the monorepo can type-check it (the `#devtools` alias is not resolved by the stricter node type-check project).
+- @altafusion/fugue-ui@0.9.0
+
 ## 0.8.0
 
 ### Patch Changes
