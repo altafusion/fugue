@@ -1,5 +1,14 @@
 # @altafusion/fugue-nuxt-ui
 
+## 0.9.2
+
+### Patch Changes
+
+- 1eea273: Say "Formerly `@altafusion/<old name>`" at the top of each renamed package's README, and add keywords (including the old name), so people who land on or search for the old name find the new one.
+- Updated dependencies [1eea273]
+  - @altafusion/eslint-config-preset@0.9.2
+  - @altafusion/nuxt-base@0.9.2
+
 ## 0.9.1
 
 ### Patch Changes

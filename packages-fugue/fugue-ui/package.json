@@ -1,7 +1,7 @@
 {
   "name": "@altafusion/fugue-ui",
   "type": "module",
-  "version": "0.9.1",
+  "version": "0.9.2",
   "description": "Generic Vue UI widgets on Nuxt UI. Extends fugue-ui-base",
   "license": "MIT",
   "homepage": "https://github.com/altafusion/fugue/tree/main/packages-fugue/fugue-ui#readme",

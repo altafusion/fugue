@@ -1,7 +1,7 @@
 {
   "name": "@altafusion/fugue-devtools",
   "type": "module",
-  "version": "0.9.1",
+  "version": "0.9.2",
   "description": "QE and Dev helpers supporting tools",
   "license": "MIT",
   "homepage": "https://github.com/altafusion/fugue/tree/main/packages-fugue/fugue-devtools#readme",
