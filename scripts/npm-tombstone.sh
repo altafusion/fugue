@@ -28,6 +28,18 @@ dry=()
 
 npm whoami --registry "$REGISTRY" >/dev/null 2>&1 || { echo "Not logged in. Run: npm login --registry $REGISTRY" >&2; exit 1; }
 
+# `npm deprecate` reads the package, edits it and writes the whole thing back. Right after a publish the registry can
+# still serve the old copy (without the new version), and writing that back looks like removing the new version, so it
+# answers 422. Wait until the registry shows the version before deprecating.
+wait_for_version() {
+  local spec="$1" i
+  for i in 1 2 3 4 5 6 7 8 9 10 11 12; do
+    [[ -n "$(view "$spec" version || true)" ]] && return 0
+    sleep 10
+  done
+  return 1
+}
+
 deprecate() {
   # Never aborts the loop: report and carry on, a re-run retries it.
   npm deprecate "$1" "Renamed to $2. Install $2 instead." --registry "$REGISTRY" \
@@ -99,7 +111,10 @@ MD
   fi
 
   # Re-apply the deprecation so the new version carries the banner as well.
-  [[ ${#dry[@]} -eq 0 ]] && deprecate "$old" "$new"
+  if [[ ${#dry[@]} -eq 0 ]]; then
+    wait_for_version "$old@$next" || echo "note     $old@$next not visible yet after 2 minutes; trying the deprecation anyway" >&2
+    deprecate "$old" "$new"
+  fi
 done
 
 exit $failed
