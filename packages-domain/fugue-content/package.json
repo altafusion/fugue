@@ -1,7 +1,7 @@
 {
   "name": "@altafusion/fugue-content",
   "type": "module",
-  "version": "0.9.1",
+  "version": "0.9.2",
   "description": "Editorial pages, Studio and MDC with fugue-app-shell",
   "license": "MIT",
   "homepage": "https://github.com/altafusion/fugue/tree/main/packages-domain/fugue-content#readme",

@@ -1,5 +1,11 @@
 # @altafusion/fugue-devtools
 
+## 0.9.2
+
+### Patch Changes
+
+- @altafusion/fugue-ui@0.9.2
+
 ## 0.9.1
 
 ### Patch Changes
