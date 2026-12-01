@@ -45,8 +45,8 @@
   },
   "dependencies": {
     "@altafusion/fugue-access-gate": "workspace:*",
-    "@altafusion/nuxt-base": "workspace:*",
     "@altafusion/fugue-app-shell": "workspace:*",
+    "@altafusion/nuxt-base": "workspace:*",
     "@nuxt/content": "catalog:content",
     "@nuxt/kit": "catalog:apps",
     "@nuxtjs/i18n": "catalog:content",

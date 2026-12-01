@@ -45,8 +45,8 @@ allowBuilds:
 
 catalogs:
   apps:
-    nuxt: ^4.7.0
-    '@nuxt/kit': ^4.7.0
+    nuxt: ^4.7.1
+    '@nuxt/kit': ^4.7.1
     vue: ^3.5.46
     '@vue/server-renderer': ^3.5.46
     vue-router: ^5.5.3
@@ -98,7 +98,7 @@ catalogs:
     '@iconify-json/lucide': ^1.2.161
     '@iconify-json/simple-icons': ^1.2.104
     '@iconify-json/streamline-sharp': ^1.2.0
-    '@nuxt/icon': ^2.6.3
+    '@nuxt/icon': ^2.6.4
     '@nuxt/ui': ^4.13.1
     '@nuxtjs/tailwindcss': ^6.14.0
     '@pinia/nuxt': ^1.0.3
