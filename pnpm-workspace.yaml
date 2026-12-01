@@ -78,7 +78,7 @@ catalogs:
     '@nuxtjs/i18n': ^10.7.0
     # OG worker resolves this from the docs app. Docus's copy is not visible there.
     '@takumi-rs/core': ^2.22.1
-    better-sqlite3: ^12.11.1
+    better-sqlite3: ^13.2.0
     docus: ^5.15.1
     # Fork of nuxt-studio 1.8.2 with the host @nuxtjs/i18n locale fix (upstream PR #501) and the media id quoting fix.
     # Installed under the original name. Switch back to the plain nuxt-studio range once upstream ships both.
