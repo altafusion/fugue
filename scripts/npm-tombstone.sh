@@ -28,6 +28,13 @@ dry=()
 
 npm whoami --registry "$REGISTRY" >/dev/null 2>&1 || { echo "Not logged in. Run: npm login --registry $REGISTRY" >&2; exit 1; }
 
+deprecate() {
+  # Never aborts the loop: report and carry on, a re-run retries it.
+  npm deprecate "$1" "Renamed to $2. Install $2 instead." --registry "$REGISTRY" \
+    || { echo "FAILED   deprecate $1 (re-run the script to retry)" >&2; failed=1; }
+}
+
+failed=0
 view() { npm view "$1" "$2" --registry "$REGISTRY" --prefer-online 2>/dev/null; }
 
 work="$(mktemp -d)"
@@ -47,7 +54,8 @@ for pair in "${PAIRS[@]}"; do
 
   old_desc="$(view "$old" description || true)"
   if [[ "$old_desc" == Renamed\ to* ]]; then
-    echo "skip     $old: latest ($old_latest) is already a tombstone"
+    echo "skip     $old: latest ($old_latest) is already a tombstone; re-applying the deprecation"
+    [[ ${#dry[@]} -eq 0 ]] && deprecate "$old" "$new"
     continue
   fi
 
@@ -86,10 +94,12 @@ Source and history: https://github.com/altafusion/fugue
 MD
 
   echo "publish  $old@$next  (was $old_latest, points to $new@$new_latest)"
-  (cd "$dir" && npm publish --access public --registry "$REGISTRY" ${dry[@]+"${dry[@]}"})
-
-  if [[ ${#dry[@]} -eq 0 ]]; then
-    # Re-apply the deprecation so the new version carries the banner as well.
-    npm deprecate "$old" "Renamed to $new. Install $new instead." --registry "$REGISTRY"
+  if ! (cd "$dir" && npm publish --access public --registry "$REGISTRY" ${dry[@]+"${dry[@]}"}); then
+    echo "FAILED   publish $old@$next (re-run the script to retry)" >&2; failed=1; continue
   fi
+
+  # Re-apply the deprecation so the new version carries the banner as well.
+  [[ ${#dry[@]} -eq 0 ]] && deprecate "$old" "$new"
 done
+
+exit $failed
