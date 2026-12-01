@@ -3,6 +3,14 @@
   "type": "module",
   "version": "0.9.1",
   "description": "Nuxt UI + Tailwind foundation layer. Extends nuxt-base. No brand tokens, fonts or widgets",
+  "keywords": [
+    "nuxt",
+    "nuxt-ui",
+    "tailwind",
+    "nuxt-layer",
+    "fugue",
+    "fugue-nuxt-ui"
+  ],
   "license": "MIT",
   "homepage": "https://github.com/altafusion/fugue/tree/main/packages-fugue/fugue-ui-base#readme",
   "bugs": {
