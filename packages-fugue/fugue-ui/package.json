@@ -35,7 +35,7 @@
   "dependencies": {
     "@altafusion/fugue-ui-base": "workspace:*",
     "@vueuse/core": "catalog:ui",
-    "tailwind-merge": "^3.7.1"
+    "tailwind-merge": "^3.7.3"
   },
   "devDependencies": {
     "@altafusion/eslint-config-preset": "workspace:*",
