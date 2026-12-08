@@ -65,7 +65,7 @@ catalogs:
     concurrently: ^10.1.0
     eslint: ^10.16.0
     open: ^11.0.4
-    vue-tsc: ^3.3.14
+    vue-tsc: ^3.4.1
   testing:
     '@playwright/test': ^1.65.2
     '@vitejs/plugin-vue': ^6.1.1
@@ -73,7 +73,7 @@ catalogs:
     '@vitest/coverage-v8': ^5.1.2
     '@vitest/ui': ^5.1.2
     happy-dom: ^21.0.4
-    msw: ^3.0.8
+    msw: ^3.0.9
     vitest: ^5.1.2
   content:
     '@nuxt/content': ^3.17.0
@@ -92,12 +92,12 @@ catalogs:
     defu: ^6.1.7
     debug: ^4.4.3
     extend: ^3.0.2
-    js-yaml: ^5.5.0
+    js-yaml: ^5.5.1
     slugify: ^1.6.9
     ufo: ^1.6.4
   ui:
     '@headlessui/vue': ^1.7.23
-    '@iconify-json/lucide': ^1.2.163
+    '@iconify-json/lucide': ^1.2.164
     '@iconify-json/simple-icons': ^1.2.105
     '@iconify-json/streamline-sharp': ^1.2.0
     '@nuxt/icon': ^2.6.5
