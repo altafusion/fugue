@@ -1,5 +1,11 @@
 # @altafusion/shell
 
+## 0.9.3
+
+### Patch Changes
+
+- @altafusion/fugue-ui@0.9.3
+
 ## 0.9.2
 
 ### Patch Changes

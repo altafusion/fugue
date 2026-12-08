@@ -1,7 +1,7 @@
 {
   "name": "@altafusion/fugue-ui-base",
   "type": "module",
-  "version": "0.9.2",
+  "version": "0.9.3",
   "description": "Nuxt UI + Tailwind foundation layer. Extends nuxt-base. No brand tokens, fonts or widgets",
   "keywords": [
     "nuxt",
