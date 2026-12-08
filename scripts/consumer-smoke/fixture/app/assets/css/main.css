@@ -1,0 +1,6 @@
+@import "@altafusion/fugue-ui-base/assets/css/nuxt-ui.css";
+
+:root {
+  --site-font-sans: 'Noto Sans', ui-sans-serif, system-ui, sans-serif;
+  --site-font-mono: 'DM Mono', ui-monospace, monospace;
+}

@@ -1,0 +1,11 @@
+# What a real consumer has: its own h3 pin (@nuxt/content needs h3 1.x), and NO devframe override.
+# The monorepo's own overrides must never be copied here, or this test cannot see what consumers see.
+overrides:
+  h3: 1.15.11
+
+allowBuilds:
+  '@parcel/watcher': true
+  esbuild: true
+  sharp: true
+  unrs-resolver: true
+  vue-demi: true

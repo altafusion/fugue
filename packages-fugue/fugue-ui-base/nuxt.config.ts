@@ -23,6 +23,15 @@ export default defineNuxtConfig({
     fonts: true,
   },
 
+  /**
+   * @nuxt/fonts' devtools tab loads `devframe`, which imports `H3` from h3 2.x. A site that pins h3 1.x (@nuxt/content needs it)
+   * crashes `nuxt dev` with "does not provide an export named 'H3'", and a pnpm override in this repo does not reach consumers.
+   * Off by default here, a site can still turn it on. qetools (fugue-devtools) is the Fugue debugger.
+   */
+  fonts: {
+    devtools: false,
+  },
+
   css: [
     resolve(__dirname, './assets/css/nuxt-ui.css'),
   ],

@@ -36,3 +36,23 @@ jobs:
       - run: pnpm lint
 
       - run: pnpm test
+
+  # A site outside the monorepo (no repo pnpm overrides) must build and boot `nuxt dev` with fonts.families and Tailwind 4.
+  consumer-smoke:
+    name: Consumer smoke
+    runs-on: ubuntu-latest
+    env:
+      HUSKY: '0'
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - run: pnpm test:consumer-smoke

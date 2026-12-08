@@ -1,0 +1,12 @@
+{
+  "name": "fugue-consumer-smoke",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@altafusion/fugue-ui-base": "FILLED_BY_RUN",
+    "nuxt": "4.7.0",
+    "tailwindcss": "^4.3.5",
+    "vue": "^3.5.47",
+    "vue-router": "^5.6.1"
+  }
+}
