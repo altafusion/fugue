@@ -1,7 +1,7 @@
 {
   "name": "@altafusion/fugue-app-shell",
   "type": "module",
-  "version": "0.9.3",
+  "version": "0.9.4",
   "description": "Site chrome layer on fugue-ui: layouts, header/footer, nav composables and a runtime brand switcher. No fonts; sites own typography",
   "keywords": [
     "nuxt",
