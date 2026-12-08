@@ -1,5 +1,11 @@
 # @altafusion/nuxt-base
 
+## 0.9.3
+
+### Patch Changes
+
+- @altafusion/eslint-config-preset@0.9.3
+
 ## 0.9.2
 
 ### Patch Changes
