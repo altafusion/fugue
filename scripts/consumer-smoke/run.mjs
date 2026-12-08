@@ -76,6 +76,15 @@ writeFileSync(join(site, 'package.json'), JSON.stringify(pkg, null, 2))
 const ws = readFileSync(join(site, 'pnpm-workspace.yaml'), 'utf8')
 writeFileSync(join(site, 'pnpm-workspace.yaml'), `${ws}\n  '@altafusion/nuxt-base': file:${tar['@altafusion/nuxt-base']}\n  '@altafusion/eslint-config-preset': file:${tar['@altafusion/eslint-config-preset']}\n`)
 must('pnpm install', run('pnpm', ['install', '--no-frozen-lockfile'], site))
+// The tarballs must really be what got installed (overrides silently ignored would test the registry copies instead).
+const lock = readFileSync(join(site, 'pnpm-lock.yaml'), 'utf8')
+for (const name of Object.keys(packages)) {
+  if (!lock.includes(tar[name].split('/').pop())) {
+    console.error(`[consumer-smoke] ${name} was not installed from the packed tarball`)
+    cleanup()
+    process.exit(1)
+  }
+}
 
 // 3. Build.
 const build = run('pnpm', ['exec', 'nuxt', 'build'], site)
