@@ -93,7 +93,8 @@ if (build.ok) {
 // 4. Dev boot (needs to bind a port; skipped with --build-only).
 if (!args.has('--build-only')) {
   const port = await freePort()
-  const dev = spawn('pnpm', ['exec', 'nuxt', 'dev', '--host', '127.0.0.1', '--port', String(port)], { cwd: site, env: { ...process.env, CI: '1', NUXT_TELEMETRY_DISABLED: '1' } })
+  const dev = spawn('pnpm', ['exec', 'nuxt', 'dev', '--host', '127.0.0.1', '--port', String(port)], { cwd: site, detached: true, env: { ...process.env, CI: '1', NUXT_TELEMETRY_DISABLED: '1' } })
+  const stopDev = () => { try { process.kill(-dev.pid, 'SIGKILL') } catch {} }
   let log = ''
   dev.stdout.on('data', d => (log += d))
   dev.stderr.on('data', d => (log += d))
@@ -102,18 +103,18 @@ if (!args.has('--build-only')) {
   for (let i = 0; i < 120 && !html; i++) {
     await new Promise(r => setTimeout(r, 1000))
     try {
-      const res = await fetch(`${base}/`)
+      const res = await fetch(`${base}/`, { signal: AbortSignal.timeout(10_000) })
       if (res.ok) html = await res.text()
     }
     catch {}
   }
   check('dev server serves the page', html.includes('Hello'), log.slice(-1500))
   const cssHref = html.match(/href="([^"]+\.css[^"]*)"/)?.[1]
-  const cssRes = cssHref ? await fetch(new URL(cssHref, base)).catch(() => undefined) : undefined
+  const cssRes = cssHref ? await fetch(new URL(cssHref, base), { signal: AbortSignal.timeout(30_000) }).catch(() => undefined) : undefined
   check('dev server serves the stylesheet', !!cssRes?.ok, `${cssHref} -> ${cssRes?.status}`)
   check('dev log has no h3 H3 export crash', !/does not provide an export named 'H3'/.test(log))
   check('dev log has no CSS "Unexpected input"', !/Unexpected input/.test(log))
-  dev.kill('SIGTERM')
+  stopDev()
 }
 
 cleanup()
@@ -122,3 +123,4 @@ if (failures.length) {
   process.exit(1)
 }
 console.log('\n[consumer-smoke] all checks passed')
+process.exit(0)
