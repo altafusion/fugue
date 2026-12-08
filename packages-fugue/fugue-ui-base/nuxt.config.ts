@@ -4,7 +4,7 @@
  * Registers @nuxt/ui + @nuxt/eslint (apps must directly extend a layer that registers
  * @nuxt/eslint for the app-root eslint hook — this layer or e.g. @altafusion/fugue-theme;
  * see packages-platform/nuxt-base/modules.ts).
- * NO fonts, NO brand tokens, NO color mapping — optional @altafusion/fugue-theme adds theme/tokens.
+ * NO font families (a site declares its own; @nuxt/fonts is on to load them), NO brand tokens, NO color mapping — optional @altafusion/fugue-theme adds theme/tokens.
  */
 
 import { resolve } from 'node:path'
@@ -15,9 +15,12 @@ export default defineNuxtConfig({
 
   modules: ['@nuxt/eslint', '@nuxt/ui'],
 
-  /** Products load typography (e.g. @altafusion/fugue-app-shell). Avoid @nuxt/fonts Google fetch at build. */
+  /**
+   * Registers @nuxt/fonts so a site's `fonts.families` emit @font-face. The layers declare no families of their own
+   * (sites do, see fugue-theme `--site-font-*`), so nothing is fetched unless a site asks for it.
+   */
   ui: {
-    fonts: false,
+    fonts: true,
   },
 
   css: [
