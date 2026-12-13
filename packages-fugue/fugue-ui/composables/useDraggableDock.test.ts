@@ -99,3 +99,66 @@ describe('useDraggableDock saved position', () => {
     expect(dock.percent.value).toBe(96)
   })
 })
+
+describe('useDraggableDock free drag', () => {
+  beforeEach(() => localStorage.clear())
+  afterEach(() => localStorage.clear())
+
+  function mountFree(saved?: unknown) {
+    if (saved !== undefined)
+      localStorage.setItem(KEY, JSON.stringify(saved))
+    let dock!: ReturnType<typeof useDraggableDock>
+    mount(defineComponent({
+      setup() {
+        dock = useDraggableDock(ref(null), ref(null), ref(null), { storageKey: KEY, drag: 'free' })
+        return () => h('div')
+      },
+    }))
+    return dock
+  }
+
+  it('starts at the default, and moves 4 percent per arrow (left and up grow the fractions)', async () => {
+    const dock = mountFree()
+    await nextTick()
+    expect(dock.position.value).toEqual({ x: 0.5, y: 0.08 })
+    press(dock, 'ArrowLeft')
+    press(dock, 'ArrowUp')
+    expect(dock.position.value.x).toBeCloseTo(0.54)
+    expect(dock.position.value.y).toBeCloseTo(0.12)
+    press(dock, 'ArrowRight', { shiftKey: true })
+    expect(dock.position.value.x).toBeCloseTo(0.34)
+  })
+
+  it('never leaves the page with the keys', async () => {
+    const dock = mountFree({ x: 0.01, y: 0.99 })
+    await nextTick()
+    press(dock, 'ArrowRight')
+    press(dock, 'ArrowUp')
+    expect(dock.position.value).toEqual({ x: 0, y: 1 })
+  })
+
+  it('stores under the storage key and reads a saved position back', async () => {
+    const dock = mountFree({ x: 0.2, y: 0.3 })
+    await nextTick()
+    expect(dock.position.value).toEqual({ x: 0.2, y: 0.3 })
+    press(dock, 'ArrowLeft')
+    await nextTick()
+    expect(JSON.parse(localStorage.getItem(KEY)!).x).toBeCloseTo(0.24)
+  })
+
+  it('falls back to the default for a damaged or sideways saved value', async () => {
+    const damaged = mountFree({ x: 'left', y: null })
+    await nextTick()
+    expect(damaged.position.value).toEqual({ x: 0.5, y: 0.08 })
+    localStorage.clear()
+    const sideways = mountFree(70)
+    await nextTick()
+    expect(sideways.position.value).toEqual({ x: 0.5, y: 0.08 })
+  })
+
+  it('ignores the other keys', async () => {
+    const dock = mountFree()
+    await nextTick()
+    expect(press(dock, 'Home').defaultPrevented).toBe(false)
+  })
+})

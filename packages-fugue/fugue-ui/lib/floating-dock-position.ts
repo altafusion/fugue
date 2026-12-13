@@ -51,3 +51,76 @@ export function leftEdgeToPercent(params: {
   const percent = Math.min(Math.max((leftEdgePx - margin) / room * 100, 0), 100)
   return snapToCenter(percent)
 }
+
+/*
+ * Free placement and expand-left placement.
+ *
+ * A free dock is two fractions, `x` from the RIGHT edge and `y` from the BOTTOM edge of the area it moves in: 0 is flush against
+ * that edge (less the margin), 1 is flush against the opposite one, so it can never leave the page. Placed with CSS only
+ * (`right`, `bottom` and a matching `translate`), so nothing is measured to draw it.
+ */
+export interface DockPosition { x: number, y: number }
+
+/** Where a free dock starts: centred, a little above the bottom edge. */
+export const DEFAULT_DOCK_POSITION: DockPosition = { x: 0.5, y: 0.08 }
+
+function unit(value: unknown, fallback: number): number {
+  return typeof value === 'number' && Number.isFinite(value)
+    ? Math.min(Math.max(value, 0), 1)
+    : fallback
+}
+
+/** A usable position: each fraction limited to 0 to 1, or its default when damaged (a hand-edited saved value). */
+export function clampDockPosition(value: unknown, fallback: DockPosition = DEFAULT_DOCK_POSITION): DockPosition {
+  const { x, y } = (typeof value === 'object' && value !== null
+    ? value
+    : {}) as Partial<DockPosition>
+  return {
+    x: unit(x, fallback.x),
+    y: unit(y, fallback.y),
+  }
+}
+
+/** The CSS that places a free dock at `position`, `margin` px from each edge at the extremes. */
+export function freeDockPlacement({ x, y }: DockPosition, margin = 8): { right: string, bottom: string, transform: string } {
+  return {
+    right: `calc(${margin}px + (100% - ${margin * 2}px) * ${x})`,
+    bottom: `calc(${margin}px + (100% - ${margin * 2}px) * ${y})`,
+    transform: `translate(${x * 100}%, ${y * 100}%)`,
+  }
+}
+
+/** The CSS for a dock that only moves sideways but is placed by its right edge (`expand="left"`); `bottom` comes from a class. */
+export function rightAnchoredPlacement(x: number, margin = 8): { right: string, transform: string } {
+  return {
+    right: `calc(${margin}px + (100% - ${margin * 2}px) * ${x})`,
+    transform: `translateX(${x * 100}%)`,
+  }
+}
+
+/**
+ * The position for a dock whose top-left corner is at (`left`, `top`) px inside an area of `areaWidth` by `areaHeight`, the
+ * inverse of `freeDockPlacement`. Each fraction is clamped to 0 to 1; a dock as big as the room it has gets the default for that axis.
+ */
+export function freeDockFromCorner(params: {
+  left: number
+  top: number
+  width: number
+  height: number
+  areaWidth: number
+  areaHeight: number
+  margin?: number
+  fallback?: DockPosition
+}): DockPosition {
+  const { left, top, width, height, areaWidth, areaHeight, margin = 8, fallback = DEFAULT_DOCK_POSITION } = params
+  const roomX = areaWidth - margin * 2 - width
+  const roomY = areaHeight - margin * 2 - height
+  return {
+    x: roomX > 0
+      ? unit((areaWidth - left - width - margin) / roomX, fallback.x)
+      : fallback.x,
+    y: roomY > 0
+      ? unit((areaHeight - top - height - margin) / roomY, fallback.y)
+      : fallback.y,
+  }
+}
