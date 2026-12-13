@@ -1,5 +1,12 @@
 # @altafusion/shell
 
+## 0.10.0
+
+### Patch Changes
+
+- Updated dependencies [a0de8ef]
+  - @altafusion/fugue-ui@0.10.0
+
 ## 0.9.4
 
 ### Patch Changes
