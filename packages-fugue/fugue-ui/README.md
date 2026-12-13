@@ -45,10 +45,33 @@ A small bar fixed to the bottom of the page. The user drags it left and right by
 | `margin` | distance in px from each page edge at 0 and 100 percent; default `8` |
 | `bottomClass` | Tailwind class for the distance from the bottom edge; default `bottom-20`. Pass a literal class that exists in your app's source, such as `bottom-4` |
 | `zIndex` | stacking level of the whole dock, a number or any CSS value such as `var(--my-layer)`; default `40`, above page content and sticky bars and below Nuxt UI modals and overlays (50). Raise it only for chrome that must outrank them (the dev tools dock uses 70) |
-| `ui` | `{ bar, panel }`: classes merged over the defaults (Nuxt UI's `ui` convention), so yours win. `bar` is the pill with the grip and the label button, `panel` the box above it. Use it to restyle an editing-controls dock, say `:ui="{ bar: 'bg-elevated' }"` |
+| `ui` | `{ bar, panel, controls }`: classes merged over the defaults (Nuxt UI's `ui` convention), so yours win. `bar` is the pill with the grip and the label button, `panel` the box above it, `controls` the row for the `#controls` slot. Use it to restyle an editing-controls dock, say `:ui="{ bar: 'bg-elevated' }"` |
+| `expand` | `up` (default): a panel above the bar. `left`: the `#controls` slot shows in the bar, left of the label, while open, and the dock is placed by its right and bottom edges and sized to its content (see below) |
+| `drag` | `x` (default): the grip moves it sideways only. `free`: anywhere on the page; `bottomClass` is then ignored |
+| `defaultPosition` | where a `free` dock starts, `{ x, y }`; default `{ x: 0.5, y: 0.08 }` |
 | `v-model:open` | whether the panel is showing (or, with no slot, what the button toggles) |
 
-Pieces: `components/FloatingDock.vue`, `composables/useDraggableDock.ts` (VueUse `useDraggable` turned into one saved percentage, plus the keys), and `lib/floating-dock-position.ts` (pure position math, unit tested).
+### Hosting site controls in the strip
+
+Everything above is opt-in; a dock without these props is unchanged.
+
+```vue
+<FloatingDock v-model:open="open" storage-key="my-app:edit-dock" label="Editing" expand="left" drag="free">
+  <template #controls>
+    <USwitch v-model="showHidden" label="Show hidden" size="sm" />
+    <UButton label="Manage" size="sm" @click="manage = true" />
+  </template>
+</FloatingDock>
+```
+
+- Closed: `[ Label :: ]`, the label button toggles, the grip (drag handle) is to its right. Open: `[ controls ] [ Label :: ]`. The bar (label and grip) is the only thing that sizes and places the dock, and the controls open in their own box beside it (absolutely positioned, bottom-aligned), so **opening never moves or resizes the bar or the grip**. The default slot (panel above the bar) still works alongside.
+- The controls box opens to the left and wraps to the room there. When the left has less than 16rem of room, it opens above the bar instead, toward the side with more room, so it stays on the page. The bar stays on the page by the clamp below. If you use both the default slot and `#controls` near an edge, the above-the-bar controls box overlaps the panel.
+- Both boxes have one minimum height (`min-h-10`, about 2.5rem) open or closed, so the label does not jump; the dock is never wider than the viewport less 1rem. `ui.bar` styles the bar, `ui.controls` the controls box (it does not inherit `ui.bar`, so repeat a custom background in both).
+- A free position is `{ x, y }`, two fractions measured from the **right** and **bottom** edges: 0 is flush to that edge (less `margin`), 1 flush to the opposite one, always clamped to 0 to 1, so the dock cannot leave the page. It is placed with CSS only: `right: calc(m + (100% - 2m) * x)`, `bottom` likewise, `transform: translate(x * 100%, y * 100%)`. A damaged saved value falls back to `defaultPosition`.
+- Arrow keys on the grip move a free dock 4 percent (Shift: five times that). The position is stored as JSON under `storageKey`; a sideways dock still stores a plain number.
+- **One strip for the dev tools and a site's controls:** put the site's controls and a `Dev tools` button in `#controls`, and have the button toggle the drawer through `useDevTools()` (`updateChrome('open', ...)`). Replace the dev tools' own dock by giving `DevToolsPanel` a `dock` slot with some element in it, for example `<template #dock><span /></template>` (an empty slot falls back to the default dock). The drawer still opens as a panel, unchanged. Not yet tried end to end.
+
+Pieces: `components/FloatingDock.vue`, `composables/useDraggableDock.ts` (VueUse `useDraggable` turned into one saved percentage, plus the keys), and `lib/floating-dock-position.ts` (pure position math, unit tested; the free `{ x, y }` maths is there too).
 
 Design choices worth keeping:
 

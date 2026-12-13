@@ -1,6 +1,9 @@
 <script setup lang="ts">
 const open = ref(true)
 const notify = ref(true)
+const hostOpen = ref(true)
+const showHidden = ref(true)
+const showControls = ref(true)
 
 useSeoMeta({ title: 'Floating Dock · Fugue UI Playground' })
 </script>
@@ -17,6 +20,7 @@ useSeoMeta({ title: 'Floating Dock · Fugue UI Playground' })
         You can mount several docks on one page: give each its own <code>storage-key</code> and <code>label</code>.
       </p>
       <p class="text-muted">
+        The second dock (“Editing”, right side, middle of the page) hosts controls: open it and the controls appear beside the bar, the grip never moves, and it drags anywhere on the page.
         Check: the bar stays put when its panel opens, the label button only toggles the panel, the dock stays on the page
         when Nuxt Studio opens or closes its sidebar, and it looks right in light and dark.
       </p>
@@ -36,6 +40,36 @@ useSeoMeta({ title: 'Floating Dock · Fugue UI Playground' })
         label="Notify me"
         size="sm"
       />
+    </FloatingDock>
+
+    <!-- Hosts site controls: grows to the left, drags anywhere. Reset by clearing playground:host-dock. -->
+    <FloatingDock
+      v-model:open="hostOpen"
+      storage-key="playground:host-dock"
+      label="Editing"
+      expand="left"
+      drag="free"
+      :default-position="{ x: 0.1, y: 0.5 }"
+    >
+      <template #controls>
+        <USwitch
+          v-model="showHidden"
+          label="Show hidden"
+          size="sm"
+        />
+        <USwitch
+          v-model="showControls"
+          label="Show controls"
+          size="sm"
+        />
+        <UButton
+          label="Manage"
+          color="primary"
+          variant="outline"
+          size="sm"
+          class="rounded-full"
+        />
+      </template>
     </FloatingDock>
   </UContainer>
 </template>
