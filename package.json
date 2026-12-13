@@ -32,6 +32,8 @@
     "link:nuxt-studio": "bash scripts/dev/link-local-nuxt-studio.sh",
     "unlink:nuxt-studio": "bash scripts/dev/unlink-local-nuxt-studio.sh",
     "studio-token": "bash scripts/dev/studio-token.sh",
+    "build": "pnpm -r --if-present --filter '!*-playground' run build",
+    "build:all": "pnpm -r --if-present run build",
     "build:fugue-content-site": "pnpm --filter @altafusion/fugue-content-site-template build",
     "prepare": "husky",
     "changeset": "changeset",
@@ -44,7 +46,7 @@
   "engines": {
     "node": ">=24.15.0"
   },
-  "packageManager": "pnpm@12.28.0",
+  "packageManager": "pnpm@12.29.0",
   "devDependencies": {
     "@altafusion/test-kit": "workspace:*",
     "@changesets/cli": "catalog:dev",
