@@ -39,7 +39,7 @@ jobs:
       # `changeset publish` creates the tags on the runner and the action pushes them and creates the releases, using the
       # CHANGESETS_OUTPUT report it passes to the CLI. The publish script must not wrap or replace that call.
       - id: changesets
-        uses: changesets/action@v2.1.2
+        uses: changesets/action@v2.2.0
         with:
           version-script: pnpm version-packages
           publish-script: pnpm release
