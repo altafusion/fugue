@@ -87,7 +87,7 @@ describe('useDraggableDock saved position', () => {
     await nextTick()
     expect(dock.percent.value).toBe(30)
     expect(dock.dockStyle.value.transform).toBe('translateX(-30%)')
-    expect(dock.dockStyle.value.left).not.toContain('NaN')
+    expect(JSON.stringify(dock.dockStyle.value)).not.toContain('NaN')
   })
 
   it('limits an out-of-range saved value to the page', async () => {
