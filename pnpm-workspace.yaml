@@ -36,6 +36,8 @@ overrides:
   h3: 1.15.11
   # devframe (via @nuxt/fonts) imports `H3` from h3 2.x, which dev-crashes on h3 1.x. Scoped, so the global pin above stays.
   devframe>h3: ^2.0.8
+  # js-beautify (via @vue/test-utils) pins glob 13, which is deprecated. Scoped; remove once js-beautify bumps glob.
+  js-beautify>glob: ^15.0.3
 
 allowBuilds:
   '@parcel/watcher': true
@@ -52,7 +54,7 @@ catalogs:
     '@nuxt/kit': ^4.7.1
     vue: ^3.5.47
     '@vue/server-renderer': ^3.5.47
-    vue-router: ^5.7.2
+    vue-router: ^5.7.3
   dev:
     '@types/node': ^26.6.12
     '@types/js-yaml': ^4.0.9
@@ -66,7 +68,7 @@ catalogs:
     concurrently: ^10.1.0
     eslint: ^10.17.0
     open: ^11.0.4
-    vue-tsc: ^3.4.1
+    vue-tsc: ^3.4.2
   testing:
     '@playwright/test': ^1.66.0
     '@vitejs/plugin-vue': ^6.1.1
@@ -98,13 +100,13 @@ catalogs:
     ufo: ^1.6.4
   ui:
     '@headlessui/vue': ^1.7.23
-    '@iconify-json/lucide': ^1.2.166
+    '@iconify-json/lucide': ^1.2.167
     '@iconify-json/simple-icons': ^1.2.107
     '@iconify-json/streamline-sharp': ^1.2.0
     '@nuxt/icon': ^2.6.5
     '@nuxt/ui': ^4.13.3
     '@nuxtjs/tailwindcss': ^6.14.0
-    '@pinia/nuxt': ^1.0.3
+    '@pinia/nuxt': ^1.0.4
     '@vueuse/core': ^14.4.0
     '@vueuse/nuxt': ^14.4.0
     pinia: ^4.1.1
