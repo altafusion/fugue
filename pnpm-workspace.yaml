@@ -23,6 +23,7 @@ minimumReleaseAgeExclude:
   - '@nuxt/*'
   - vue
   - '@vue/*'
+  - vite
   - vitest
   - '@vitest/*'
   - '@vercel/nft@1.11.12'
@@ -59,7 +60,7 @@ catalogs:
     '@types/node': ^26.6.12
     '@types/js-yaml': ^4.0.9
     typescript: ^6.0.3
-    vite: ^8.4.4
+    vite: ^8.4.5
     '@changesets/cli': ^3.2.0
     '@commitlint/cli': ^21.3.0
     '@commitlint/config-conventional': ^21.3.0
@@ -68,15 +69,15 @@ catalogs:
     concurrently: ^10.1.0
     eslint: ^10.17.0
     open: ^11.0.4
-    vue-tsc: ^3.4.3
+    vue-tsc: ^3.4.4
   testing:
-    '@playwright/test': ^1.66.0
-    '@vitejs/plugin-vue': ^6.1.1
+    '@playwright/test': ^1.66.1
+    '@vitejs/plugin-vue': ^6.1.2
     '@nuxt/test-utils': ^4.5.0
     '@vitest/coverage-v8': ^5.1.2
     '@vitest/ui': ^5.1.2
     happy-dom: ^21.0.4
-    msw: ^3.0.11
+    msw: ^3.0.12
     vitest: ^5.1.2
   content:
     '@nuxt/content': ^3.17.0
@@ -95,12 +96,12 @@ catalogs:
     defu: ^6.1.7
     debug: ^4.4.3
     extend: ^3.0.2
-    js-yaml: ^5.6.0
+    js-yaml: ^5.6.1
     slugify: ^1.6.9
     ufo: ^1.6.4
   ui:
     '@headlessui/vue': ^1.7.23
-    '@iconify-json/lucide': ^1.2.167
+    '@iconify-json/lucide': ^1.2.168
     '@iconify-json/simple-icons': ^1.2.107
     '@iconify-json/streamline-sharp': ^1.2.0
     '@nuxt/icon': ^2.6.5
@@ -113,3 +114,6 @@ catalogs:
     tailwindcss: ^4.3.5
 
 # pnpm 11: allowBuilds only (onlyBuiltDependencies removed upstream).
+permissions:
+  vue-router:
+    skills: true
