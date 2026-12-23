@@ -36,9 +36,9 @@ overrides:
   # @nuxt/content SSR queries break on h3 2.x. Remove once @nuxt/content supports h3 2.
   h3: 1.15.11
   # devframe (via @nuxt/fonts) imports `H3` from h3 2.x, which dev-crashes on h3 1.x. Scoped, so the global pin above stays.
-  devframe>h3: ^2.0.8
+  devframe>h3: ^2.1.2
   # js-beautify (via @vue/test-utils) pins glob 13, which is deprecated. Scoped; remove once js-beautify bumps glob.
-  js-beautify>glob: ^15.0.3
+  js-beautify>glob: ^15.0.9
 
 allowBuilds:
   '@parcel/watcher': true
@@ -77,10 +77,10 @@ catalogs:
     '@vitest/coverage-v8': ^5.1.2
     '@vitest/ui': ^5.1.2
     happy-dom: ^21.0.4
-    msw: ^3.0.12
+    msw: ^3.0.13
     vitest: ^5.1.2
   content:
-    '@nuxt/content': ^3.17.0
+    '@nuxt/content': ^3.17.1
     '@nuxtjs/i18n': ^10.8.0
     # OG worker resolves this from the docs app. Docus's copy is not visible there.
     '@takumi-rs/core': ^2.23.2
