@@ -1,6 +1,6 @@
 # 01: Explore a Nuxt DevTools tab for fugue-devtools sections
 
-Status: needs-triage
+Status: explored 2026-12-22. Verdict: conditional GO (prototype on branch `explore/nuxt-devtools-tab`, not merged)
 Priority: P3
 Blocked by: none
 Type: exploration
@@ -31,3 +31,33 @@ now)". The owner wants to explore listing the same sections inside Nuxt DevTools
 ## Acceptance (for the exploration)
 
 A short note or prototype on a branch answering the questions above, with a go or no-go.
+
+## Findings (2026-12-22)
+
+Probe: a throwaway site in /tmp (nuxt 4.7.1, `@nuxt/devtools` 4.4.0, the layer linked in, `h3: 1.15.11` global override in
+`pnpm-workspace.yaml`). `nuxt dev` would not bind a port here (`Unable to find a random port`, also with the sandbox off), so the tab
+was checked by loading Nuxt in dev mode and calling the `devtools:customTabs` hook, not in the Nuxt DevTools UI. The UI is unverified.
+
+- **addCustomTab in DevTools 4.** It still exists in `@nuxt/devtools-kit` 4.4.0 (latest on npmjs.org; the Apple mirror lags at 4.3.0).
+  It is marked deprecated (`NDT_DEP_0005`; replacement `onDevtoolsReady((ctx) => ctx.docks.register(...))`) and the docks host does
+  not yet cover `vnode` views or tab categories. Its body is only `nuxt.hook('devtools:customTabs', tabs => tabs.push(tab))`.
+- **No kit needed.** The prototype (`packages-fugue/fugue-devtools/modules/nuxt-devtools-tab.ts`) uses that hook directly, so the
+  layer adds no dependency at all. With no Nuxt DevTools installed the hook never fires and the module is inert. It is dev-only.
+  If we later want the supported API, use `onDevtoolsReady` from kit 4.x as an optional import, not a dependency.
+- **Result.** dev: the `fugue-devtools` tab is listed (one entry after a name guard; function modules ran twice through the layer).
+  non-dev: nothing is added.
+- **h3.** The module and kit 4.4.0 (deps: `nostics`, `tinyexec`; peers vite, nitro, `@nuxt/kit`, nitropack) need no h3. The h3 ^2 need
+  comes from `devframe` and `@devframes/*`, i.e. from Nuxt DevTools 4 itself. With the global 1.15.11 override they resolve h3 1.x, which
+  is the site's dev crash. The fugue workspace already carries `devframe>h3: ^2.1.2`; a site needs the same scoped override
+  (plus `@devframes/*>h3`) only if it installs `@nuxt/devtools` 4. Our layer forces nothing.
+- **Dev only, worth it?** Marginal. A tab cannot replace the drawer (live admin use). The prototype is an iframe of `/?qetools`, so it
+  only gives the same drawer inside the Nuxt DevTools panel. Real value would come from native views per section, which need
+  `ctx.docks` and an RPC from the app to the dev server, which is more work.
+- **Access gate.** An iframe of the site runs the site's own resolver (dev default `isDev` is true), so it does not matter in dev.
+  A native tab would bypass the gate and should stay dev-only.
+
+## Verdict
+
+Conditional GO: keep the dev-only hook module (zero deps, inert without DevTools 4). Before merging: open the tab in a real
+`nuxt dev` with DevTools 4 and the scoped h3 overrides, and decide whether an iframe of the same drawer is enough or to build native
+views. Not done: a README change (it still says "Not a Nuxt DevTools tab"), tests, a changeset.
