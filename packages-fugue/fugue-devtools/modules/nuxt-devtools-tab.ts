@@ -30,7 +30,8 @@ export default function fugueDevtoolsTabModule(_options: unknown, nuxt: Nuxt): v
     tabs.push({
       name: 'fugue-devtools',
       title: 'Fugue',
-      icon: 'carbon:music',
+      // `i-carbon-*` has a class in the DevTools client's own CSS, so it renders even when the Iconify API rate-limits (429).
+      icon: 'i-carbon-data-enrichment',
       // The site itself with the drawer opened: same sections, same registry.
       view: { type: 'iframe', src: `/?${open}` },
     })
