@@ -30,7 +30,7 @@ export default function fugueDevtoolsTabModule(_options: unknown, nuxt: Nuxt): v
     tabs.push({
       name: 'fugue-devtools',
       title: 'Fugue',
-      icon: 'carbon:debug',
+      icon: 'carbon:music',
       // The site itself with the drawer opened: same sections, same registry.
       view: { type: 'iframe', src: `/?${open}` },
     })
