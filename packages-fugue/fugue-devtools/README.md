@@ -89,6 +89,28 @@ Register in `app:created` so the order of layers does not matter. `registerSecti
 
 Not a Nuxt DevTools tab (out of scope for now). The registry does not depend on the UI, so a module could list the same sections later.
 
+### Not Nuxt DevTools
+
+This package is unrelated to Nuxt DevTools (`@nuxt/devtools`), despite the name. It does not depend on it, and no `@altafusion/*` package should. Nuxt DevTools is controlled by Nuxt (`devtools.enabled`) and the site's own config. `@altafusion/nuxt-base` only toggles it through `NUXT_DEVTOOLS`.
+
+If `nuxt dev` crashes with `The requested module 'h3' does not provide an export named 'H3'` (or `'defineHandler'`), the cause is `devframe`, not this package:
+
+- `@nuxt/devtools` 4 depends on `devframe` and `@devframes/*`, which need h3 ^2.0.8. `@nuxt/fonts` with `fonts.devtools: true` pulls in `devframe` too (`fugue-ui-base` sets it to `false`).
+- A site that pins h3 1.x (Nuxt Content SSR queries break on h3 2.x) makes `devframe` resolve h3 1.x, and the import fails.
+- Fix it in the **site's** `pnpm-workspace.yaml` with scoped overrides, next to the global pin. Overrides shipped in a package or layer never reach consumers.
+
+```yaml
+overrides:
+  h3: 1.15.11
+  devframe>h3: ^2.1.2
+  '@devframes/agentic>h3': ^2.1.2
+  '@devframes/hub>h3': ^2.1.2
+```
+
+Without the last two, the error is `DF0079 ... 'h3' does not provide an export named 'defineHandler'`.
+
+`nuxt` 4.7 itself depends on `@nuxt/devtools-onboard`, which pulls in `devframe` without `@nuxt/devtools` being installed. Whether that crashes a site that pins h3 1.x is not confirmed.
+
 Composables: **`useDevTools()`** (chrome: enabled, open, dock position; the section registry).
 
 Try it in the theme playground: `pnpm play:theme`, then open `http://localhost:7010/?qetools`.
