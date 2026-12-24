@@ -109,7 +109,7 @@ overrides:
 
 Without the last two, the error is `DF0079 ... 'h3' does not provide an export named 'defineHandler'`.
 
-`nuxt` 4.7 itself depends on `@nuxt/devtools-onboard`, which pulls in `devframe` without `@nuxt/devtools` being installed. Whether that crashes a site that pins h3 1.x is not confirmed.
+`nuxt` 4.7 itself depends on `@nuxt/devtools-onboard`, which lists `devframe` in the lockfile. Without `@nuxt/devtools` installed, Nuxt still loads on a site that pins h3 1.x (checked in the theme playground), so the crash needs `@nuxt/devtools` or `@nuxt/fonts` DevTools. The theme playground installs `@nuxt/devtools` and carries the three overrides above in the workspace `pnpm-workspace.yaml`.
 
 Composables: **`useDevTools()`** (chrome: enabled, open, dock position; the section registry).
 

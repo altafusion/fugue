@@ -37,6 +37,9 @@ overrides:
   h3: 1.15.11
   # devframe (via @nuxt/fonts) imports `H3` from h3 2.x, which dev-crashes on h3 1.x. Scoped, so the global pin above stays.
   devframe>h3: ^2.1.2
+  # @nuxt/devtools 4 (theme playground) loads @devframes/*, same h3 2.x need as devframe. Scoped for the same reason.
+  '@devframes/agentic>h3': ^2.1.2
+  '@devframes/hub>h3': ^2.1.2
   # js-beautify (via @vue/test-utils) pins glob 13, which is deprecated. Scoped; remove once js-beautify bumps glob.
   js-beautify>glob: ^15.0.10
 
