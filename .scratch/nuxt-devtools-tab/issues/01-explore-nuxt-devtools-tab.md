@@ -61,3 +61,16 @@ was checked by loading Nuxt in dev mode and calling the `devtools:customTabs` ho
 Conditional GO: keep the dev-only hook module (zero deps, inert without DevTools 4). Before merging: open the tab in a real
 `nuxt dev` with DevTools 4 and the scoped h3 overrides, and decide whether an iframe of the same drawer is enough or to build native
 views. Not done: a README change (it still says "Not a Nuxt DevTools tab"), tests, a changeset.
+
+## Follow-up (2026-12-24)
+
+Rebased on main; added a test, a README note and a changeset. Verified in a real `nuxt dev`: the theme playground with `@nuxt/devtools`
+4.4.0 shows the **Fugue** tab and it loads (the iframe of `/?qetools`). It needed scoped overrides in the workspace for the
+`@devframes` packages that import h3 2.x (without them: `DF0079 ... 'h3' does not provide an export named 'defineHandler'`):
+
+```yaml
+'@devframes/agentic>h3': ^2.1.2
+'@devframes/hub>h3': ^2.1.2
+```
+
+Only a site that installs `@nuxt/devtools` 4 needs them; the layer forces nothing. Still open: iframe of the drawer vs native views.
