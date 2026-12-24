@@ -87,7 +87,7 @@ Register in `app:created` so the order of layers does not matter. `registerSecti
 
 `DevToolsPanel` slots are the second path: `dock` (replace the toggle; receives `open` and `toggle`), `header`, `section-<id>` (override how one section renders), the default slot (extra inline content, use `DevToolsSection`) and `footer`.
 
-Not a Nuxt DevTools tab (out of scope for now). The registry does not depend on the UI, so a module could list the same sections later.
+In development, if Nuxt DevTools is installed, a **Fugue** tab lists the drawer (an iframe of `/?qetools`, or your first `openParams` entry). It registers through the `devtools:customTabs` hook, so the layer adds no dependency, does nothing without Nuxt DevTools, and adds nothing in production. A site on `@nuxt/devtools` 4 needs scoped `h3` ^2 overrides for `devframe` and `@devframes/*` if it pins `h3` 1.x globally.
 
 Composables: **`useDevTools()`** (chrome: enabled, open, dock position; the section registry).
 
