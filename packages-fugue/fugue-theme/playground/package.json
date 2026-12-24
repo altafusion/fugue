@@ -21,6 +21,7 @@
   },
   "devDependencies": {
     "@altafusion/eslint-config-preset": "workspace:*",
+    "@nuxt/devtools": "^4.4.0",
     "@types/node": "catalog:dev",
     "eslint": "catalog:dev",
     "typescript": "catalog:dev"
