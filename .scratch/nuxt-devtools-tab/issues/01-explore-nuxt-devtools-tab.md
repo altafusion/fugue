@@ -1,6 +1,6 @@
 # 01: Explore a Nuxt DevTools tab for fugue-devtools sections
 
-Status: closed 2026-12-24. Verdict: no-go (iframe tab does not work; PR #66 closed, branch `explore/nuxt-devtools-tab` kept)
+Status: closed 2026-12-24. Verdict: no-go (iframe tab does not work; PR #66 closed unmerged, branch `explore/nuxt-devtools-tab` deleted)
 Priority: P3
 Blocked by: none
 Type: exploration
