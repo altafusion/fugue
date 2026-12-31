@@ -1,5 +1,11 @@
 # @altafusion/eslint-config
 
+## 0.11.0
+
+### Minor Changes
+
+- 2ba81cc: Bump `@antfu/eslint-config` to ^11 (dev and peer). Stylistic plugin 6 changes `style/list-style` (closing paren hugs the last item) and `style/operator-linebreak` (`=` ends the line); consumers may see new autofixable lint errors.
+
 ## 0.10.0
 
 No changes in this release.
