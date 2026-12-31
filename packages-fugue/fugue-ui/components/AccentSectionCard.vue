@@ -99,18 +99,15 @@ const resolvedAccent = computed(() =>
     palette: props.palette,
     color: props.color,
     disabled: props.disabled,
-  }),
-)
+  }))
 
 const cardUi = computed(() =>
-  buildAccentSectionCardUCardUi(mergedUi.value, resolvedAccent.value.borderClass, props.disabled),
-)
+  buildAccentSectionCardUCardUi(mergedUi.value, resolvedAccent.value.borderClass, props.disabled))
 
 const cardStyle = computed(() =>
   resolvedAccent.value.mode === 'custom'
     ? resolvedAccent.value.style
-    : undefined,
-)
+    : undefined)
 
 const resolvedClose = computed(() => resolveAccentSectionCardClose(props.close))
 

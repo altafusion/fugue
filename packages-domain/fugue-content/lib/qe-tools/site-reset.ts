@@ -3,14 +3,14 @@
 /** Server route that clears the HttpOnly Studio session and the `studio-session-check` cookie (nuxt-studio `session.delete`). */
 export const STUDIO_SESSION_ROUTE = '/__nuxt_studio/auth/session'
 
-export type SiteResetStepName
-  = | 'studioSession'
-    | 'cookies'
-    | 'localStorage'
-    | 'sessionStorage'
-    | 'indexedDB'
-    | 'caches'
-    | 'serviceWorkers'
+export type SiteResetStepName =
+  | 'studioSession'
+  | 'cookies'
+  | 'localStorage'
+  | 'sessionStorage'
+  | 'indexedDB'
+  | 'caches'
+  | 'serviceWorkers'
 
 export interface SiteResetStep {
   name: SiteResetStepName

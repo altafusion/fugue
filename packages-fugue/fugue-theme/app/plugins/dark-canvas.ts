@@ -16,8 +16,7 @@ export default defineNuxtPlugin(() => {
       fugueContentSettings.value?.theme?.darkCanvas,
       config.public.darkCanvas,
       'gray',
-    ),
-  )
+    ))
 
   useHead({
     htmlAttrs: {

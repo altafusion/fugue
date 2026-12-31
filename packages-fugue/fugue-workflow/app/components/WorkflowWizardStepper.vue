@@ -75,8 +75,7 @@ const items = computed(() =>
         ? { trigger }
         : undefined,
     }
-  }),
-)
+  }))
 
 /**
  * Below `md` (phones): fixed step widths + horizontal strip scroll.

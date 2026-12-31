@@ -34,18 +34,15 @@ export function createDevToolsRegistry(options: { isDev: boolean }): DevToolsReg
   const sections = computed(() =>
     [
       ...map.value.values(),
-    ].sort((a, b) => (a.order ?? 0) - (b.order ?? 0)),
-  )
+    ].sort((a, b) => (a.order ?? 0) - (b.order ?? 0)))
 
   const canAccessPrivileged = computed(() => resolver.value() === true)
 
   const visibleSections = computed(() =>
-    sections.value.filter(s => s.access === 'public' || canAccessPrivileged.value),
-  )
+    sections.value.filter(s => s.access === 'public' || canAccessPrivileged.value))
 
   const activeSection = computed(() =>
-    visibleSections.value.find(s => s.id === activeId.value) ?? visibleSections.value[0],
-  )
+    visibleSections.value.find(s => s.id === activeId.value) ?? visibleSections.value[0])
 
   function registerSection(section: DevToolsSectionDefinition) {
     const next = new Map(map.value)

@@ -27,8 +27,7 @@ const {
 const styleComponent = computed(() =>
   isLandingHeaderStyle(visualStyle)
     ? FugueAppHeaderLanding
-    : FugueAppHeaderDefault,
-)
+    : FugueAppHeaderDefault)
 
 const childProps = computed(() => {
   const base = {

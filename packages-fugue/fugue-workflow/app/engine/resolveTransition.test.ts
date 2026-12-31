@@ -28,11 +28,9 @@ describe('interpolateTransitionTarget', () => {
 
   it('throws when a referenced context key is missing or empty', () => {
     expect(() =>
-      interpolateTransitionTarget('/deploy/{deploymentId}/details', {}),
-    ).toThrow(/missing context value for "deploymentId"/)
+      interpolateTransitionTarget('/deploy/{deploymentId}/details', {})).toThrow(/missing context value for "deploymentId"/)
     expect(() =>
-      interpolateTransitionTarget('/deploy/{deploymentId}/details', { deploymentId: '' }),
-    ).toThrow(/missing context value for "deploymentId"/)
+      interpolateTransitionTarget('/deploy/{deploymentId}/details', { deploymentId: '' })).toThrow(/missing context value for "deploymentId"/)
   })
 
   it('returns the target unchanged when it has no tokens', () => {

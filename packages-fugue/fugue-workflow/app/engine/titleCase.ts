@@ -97,8 +97,7 @@ function wordMatchesExpected(
   const segments = word.split('-')
   const expected = segments
     .map((segment, segIndex) =>
-      expectedWordForm(segment, segIndex, segments.length, wordIndex, totalWords, afterAmp),
-    )
+      expectedWordForm(segment, segIndex, segments.length, wordIndex, totalWords, afterAmp))
     .join('-')
   return word === expected
 }

@@ -1,12 +1,12 @@
 import type { HandlerRegistry, WorkflowContext } from '../types/workflow'
 
-type Token
-  = | { type: 'ident', value: string }
-    | { type: 'string', value: string }
-    | { type: 'number', value: number }
-    | { type: 'bool', value: boolean }
-    | { type: 'null', value: null }
-    | { type: 'op', value: '==' | '!=' | '&&' | '||' | '!' | '(' | ')' }
+type Token =
+  | { type: 'ident', value: string }
+  | { type: 'string', value: string }
+  | { type: 'number', value: number }
+  | { type: 'bool', value: boolean }
+  | { type: 'null', value: null }
+  | { type: 'op', value: '==' | '!=' | '&&' | '||' | '!' | '(' | ')' }
 
 function tokenize(expr: string): Token[] | null {
   const tokens: Token[] = []

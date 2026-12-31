@@ -85,8 +85,7 @@ const toast = useToast()
 const recipesEnabled = computed(() => props.config.recipes?.enabled === true)
 
 const resolvedChrome = computed(() =>
-  resolveWizardChrome(props.chrome, { recipesEnabled: recipesEnabled.value }),
-)
+  resolveWizardChrome(props.chrome, { recipesEnabled: recipesEnabled.value }))
 
 const recipeStore = useWorkflowRecipes(() => props.config.workflow, props.recipeRepository)
 const recipesOpen = ref(false)
@@ -302,8 +301,7 @@ const displayFieldErrors = computed(() =>
     workflow.values.value,
     workflow.fieldErrors.value,
     workflow.showValidation.value,
-  ),
-)
+  ))
 
 /** Error banner for body and overlay steps — action failures win over incomplete-step validation. */
 const bodyErrorAlert = computed(() => {

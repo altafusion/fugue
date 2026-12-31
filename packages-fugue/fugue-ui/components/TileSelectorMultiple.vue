@@ -47,8 +47,7 @@ const groupUi = computed(() => {
 const visibleItems = computed(() =>
   props.items
     ? normalizeTileItems(props.items)
-    : undefined,
-)
+    : undefined)
 
 const nuxtVariant = computed(() => resolveNuxtTileVariant(props.variant))
 </script>

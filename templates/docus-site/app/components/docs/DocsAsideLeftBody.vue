@@ -15,8 +15,7 @@ const navigation = computed(() =>
     sidebarNavigation.value ?? [],
     route.path,
     collapsedSectionSuffixes.value
-  )
-)
+  ))
 </script>
 
 <template>

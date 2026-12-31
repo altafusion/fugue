@@ -63,8 +63,7 @@ function resolveSelectItems(): { label: string, value: string }[] {
 const fetchEffectKey = computed(() =>
   props.input.source?.handler
     ? `fetch:${props.input.source.handler}`
-    : undefined,
-)
+    : undefined)
 
 const isFetching = computed(() => {
   if (!fetchEffectKey.value)
@@ -106,12 +105,10 @@ function mapTileOption(option: NonNullable<InputConfig['options']>[number]) {
 }
 
 const tileItems = computed(() =>
-  (props.input.options ?? []).map(mapTileOption),
-)
+  (props.input.options ?? []).map(mapTileOption))
 
 const hasTileCategories = computed(() =>
-  (props.input.options ?? []).some(option => Boolean(option.category)),
-)
+  (props.input.options ?? []).some(option => Boolean(option.category)))
 
 const tileGroups = computed(() => {
   const tileOptions = props.input.options ?? []
@@ -200,8 +197,7 @@ const toggleValue = computed({
 })
 
 const fieldLabel = computed(() =>
-  resolveInputLabel(props.input.field, props.input.label),
-)
+  resolveInputLabel(props.input.field, props.input.label))
 
 const fieldHighlighted = computed(() => Boolean(props.error))
 
@@ -216,8 +212,7 @@ const tileErrorRingClass = computed(() =>
   [
     WIZARD_FIELD_TILE_RING_BASE,
     props.error ? 'ring-error' : 'ring-transparent',
-  ].join(' '),
-)
+  ].join(' '))
 
 const tileDefaultBindings = computed(() => {
   const value = props.input.default

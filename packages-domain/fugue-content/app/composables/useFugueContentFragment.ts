@@ -20,8 +20,7 @@ export function useFugueContentFragment(slug: MaybeRefOrGetter<string>) {
   const { locale, isEnabled, fragmentsCollection, defaultLocale } = useFugueContentI18n()
 
   const contentPath = computed(() =>
-    fragmentContentPath(slugValue.value, locale.value, defaultLocale.value)
-  )
+    fragmentContentPath(slugValue.value, locale.value, defaultLocale.value))
 
   /** Stable id for Studio click-to-edit — available before async fragment load completes. */
   const contentId = computed(() =>
@@ -30,8 +29,7 @@ export function useFugueContentFragment(slug: MaybeRefOrGetter<string>) {
       locale.value,
       defaultLocale.value,
       String(fragmentsCollection.value)
-    )
-  )
+    ))
 
   /** Avoid querying locale collections before @nuxtjs/i18n is mounted (dev restart / HMR). */
   const i18nReady = computed(() => !isEnabled.value || !!nuxtApp.$i18n)

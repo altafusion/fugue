@@ -290,8 +290,7 @@ export function useWorkflow(options: UseWorkflowOptions): UseWorkflowReturn {
           label: stepper.label,
           description: stepper.description,
         }
-      }),
-  )
+      }))
 
   function workflowCtx(): WorkflowContext {
     return {
@@ -314,8 +313,7 @@ export function useWorkflow(options: UseWorkflowOptions): UseWorkflowReturn {
   })
 
   const isBusy = computed(() =>
-    Object.values(effects.value).some(effect => effect.status === 'loading'),
-  )
+    Object.values(effects.value).some(effect => effect.status === 'loading'))
 
   /**
    * Busy flag for input rendering. Excludes `validate:` effects: field validation runs on
@@ -324,8 +322,7 @@ export function useWorkflow(options: UseWorkflowOptions): UseWorkflowReturn {
    */
   const isInputBusy = computed(() =>
     Object.entries(effects.value)
-      .some(([key, effect]) => effect.status === 'loading' && !key.startsWith('validate:')),
-  )
+      .some(([key, effect]) => effect.status === 'loading' && !key.startsWith('validate:')))
 
   // A bullet is clickable when the step itself opts in (`stepper.navigable`, defaulting
   // to the flow-wide value) AND it sits within the visited frontier.

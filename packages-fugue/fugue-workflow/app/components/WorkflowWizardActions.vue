@@ -19,8 +19,7 @@ const props = withDefaults(defineProps<{
 const stepActions = computed(() => props.currentStep?.interactions.actions ?? [])
 
 const showContinue = computed(() =>
-  stepActions.value.length === 0 && (props.currentStep?.interactions.inputs?.length ?? 0) > 0,
-)
+  stepActions.value.length === 0 && (props.currentStep?.interactions.inputs?.length ?? 0) > 0)
 
 function actionEffectKey(action: ActionConfig): string | undefined {
   if (action.effect === 'mutate' && action.handler)

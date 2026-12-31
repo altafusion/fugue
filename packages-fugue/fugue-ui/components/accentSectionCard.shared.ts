@@ -4,25 +4,25 @@ import type { HTMLAttributes } from 'vue'
 import { twMerge } from 'tailwind-merge'
 
 /** Nuxt UI semantic role for the left accent stripe only (not {@link UCard} `variant`). */
-export type AccentSectionCardColor
-  = | 'primary'
-    | 'success'
-    | 'info'
-    | 'warning'
-    | 'error'
-    | 'neutral'
+export type AccentSectionCardColor =
+  | 'primary'
+  | 'success'
+  | 'info'
+  | 'warning'
+  | 'error'
+  | 'neutral'
 
 /** Named composer palette keys (hex parity with UI React `AccentSectionCardVisualStyle`). */
-export type AccentSectionCardVisualStyle
-  = | 'amber'
-    | 'blue'
-    | 'cyan'
-    | 'emerald'
-    | 'fuchsia'
-    | 'gray'
-    | 'red'
-    | 'sky'
-    | 'violet'
+export type AccentSectionCardVisualStyle =
+  | 'amber'
+  | 'blue'
+  | 'cyan'
+  | 'emerald'
+  | 'fuchsia'
+  | 'gray'
+  | 'red'
+  | 'sky'
+  | 'violet'
 
 /** Hex swatch for each {@link AccentSectionCardVisualStyle} — matches UI React palette. */
 export const ACCENT_SECTION_CARD_VISUAL_STYLE_COLORS: Record<AccentSectionCardVisualStyle, string> = {
@@ -169,9 +169,9 @@ export interface ResolveAccentSectionCardAccentInput {
   disabled?: boolean
 }
 
-export type ResolvedAccentSectionCardAccent
-  = | { mode: 'semantic', borderClass: string }
-    | { mode: 'custom', borderClass: string, style: Record<string, string> }
+export type ResolvedAccentSectionCardAccent =
+  | { mode: 'semantic', borderClass: string }
+  | { mode: 'custom', borderClass: string, style: Record<string, string> }
 
 /**
  * Resolves the left accent stripe for {@link AccentSectionCard}.

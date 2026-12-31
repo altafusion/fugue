@@ -33,8 +33,7 @@ const displayLabel = computed(() => (label ?? content).trim())
 const { copy, copied } = useClipboard({ copiedDuring: 2000 })
 
 const iconName = computed(() =>
-  copied.value ? 'i-lucide-copy-check' : 'i-lucide-copy',
-)
+  copied.value ? 'i-lucide-copy-check' : 'i-lucide-copy')
 
 function handleActivate(event: Event) {
   event.preventDefault()

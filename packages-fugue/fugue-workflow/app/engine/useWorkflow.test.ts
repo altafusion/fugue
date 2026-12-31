@@ -391,8 +391,7 @@ describe('navigableStepIds frontier over derived order', () => {
               ...step,
               stepper: { navigable: false },
             }
-          : step,
-      ),
+          : step),
     }
     route.path = '/nav/b'
     const workflow = useWorkflow({ config: optOut, registry: {} })
@@ -410,8 +409,7 @@ describe('navigableStepIds frontier over derived order', () => {
               ...step,
               stepper: { navigable: true },
             }
-          : step,
-      ),
+          : step),
     }
     route.path = '/nav/b'
     const workflow = useWorkflow({ config: optIn, registry: {} })
@@ -428,8 +426,7 @@ describe('navigableStepIds frontier over derived order', () => {
               ...step,
               stepper: { label: 'Start', description: 'First stop' },
             }
-          : step,
-      ),
+          : step),
     }
     route.path = '/nav'
     const workflow = useWorkflow({ config: labelled, registry: {} })
