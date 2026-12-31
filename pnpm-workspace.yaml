@@ -41,7 +41,7 @@ overrides:
   '@devframes/agentic>h3': ^2.1.2
   '@devframes/hub>h3': ^2.1.2
   # js-beautify (via @vue/test-utils) pins glob 13, which is deprecated. Scoped; remove once js-beautify bumps glob.
-  js-beautify>glob: ^15.0.10
+  js-beautify>glob: ^15.0.20
 
 allowBuilds:
   '@parcel/watcher': true
@@ -72,7 +72,7 @@ catalogs:
     concurrently: ^10.1.0
     eslint: ^10.17.0
     open: ^11.0.4
-    vue-tsc: ^3.4.4
+    vue-tsc: ^3.4.5
   testing:
     '@playwright/test': ^1.66.1
     '@vitejs/plugin-vue': ^6.1.2
@@ -86,7 +86,7 @@ catalogs:
     '@nuxt/content': ^3.17.1
     '@nuxtjs/i18n': ^10.8.0
     # OG worker resolves this from the docs app. Docus's copy is not visible there.
-    '@takumi-rs/core': ^2.23.2
+    '@takumi-rs/core': ^2.24.2
     better-sqlite3: ^13.2.0
     docus: ^5.15.1
     # Fork of nuxt-studio 1.8.2 with the host @nuxtjs/i18n locale fix (upstream PR #501) and the media id quoting fix.
@@ -99,13 +99,13 @@ catalogs:
     defu: ^6.1.7
     debug: ^4.4.3
     extend: ^3.0.2
-    js-yaml: ^5.6.1
+    js-yaml: ^5.6.2
     slugify: ^1.6.9
     ufo: ^1.6.4
   ui:
     '@headlessui/vue': ^1.7.23
-    '@iconify-json/lucide': ^1.2.169
-    '@iconify-json/simple-icons': ^1.2.107
+    '@iconify-json/lucide': ^1.2.170
+    '@iconify-json/simple-icons': ^1.2.108
     '@iconify-json/streamline-sharp': ^1.2.0
     '@nuxt/icon': ^2.6.5
     '@nuxt/ui': ^4.13.3
