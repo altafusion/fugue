@@ -1,5 +1,11 @@
 # @altafusion/fugue-ui
 
+## 0.11.0
+
+### Patch Changes
+
+- @altafusion/fugue-ui-base@0.11.0
+
 ## 0.10.0
 
 ### Minor Changes
